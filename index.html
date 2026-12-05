@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 18 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 19 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -443,7 +443,7 @@ function att(){const st=mStats(AM),t=todayISO();
   <div class="cal">${cells}</div>
   
   `;
- $('#app').innerHTML=header('التقويم',`<button class="ib" onclick="attEdit()">+</button>`)+`<div class="fl noprint" style="gap:8px"><button class="btn sec" style="margin-top:0" onclick="AM=mKey(todayISO());SD='';att()">📍 النهاردة</button><button class="btn sec" style="margin-top:0" onclick="go('tasks')">☑️ المهمات${S.tasks.filter(x=>!x.done).length?' ('+num(S.tasks.filter(x=>!x.done).length)+' مفتوحة)':''}</button></div><div class="fl" style="align-items:center"><button class="chip" onclick="AM=addM(AM,1);SD='';att()">→</button><div style="flex:3;text-align:center"><b>شهر ${AM}</b><div class="note" style="font-size:11px;white-space:nowrap;line-height:1.4">${pLabel(AM)}</div></div><button class="chip" onclick="AM=addM(AM,-1);SD='';att()">←</button></div>
+ $('#app').innerHTML=header('التقويم',`<button class="ib" onclick="attEdit()">+</button>`)+`<div class="fl noprint" style="gap:8px;margin-bottom:6px"><button class="btn sec" style="margin:0;flex:none;padding:4px 12px;font-size:12px;border-radius:10px;width:auto" onclick="AM=mKey(todayISO());SD='';att()">📍 النهاردة</button><button class="btn sec" style="margin:0;flex:none;padding:4px 12px;font-size:12px;border-radius:10px;width:auto" onclick="go('tasks')">☑️ المهمات${S.tasks.filter(x=>!x.done).length?' ('+num(S.tasks.filter(x=>!x.done).length)+' مفتوحة)':''}</button></div><div class="fl" style="align-items:center"><button class="chip" onclick="AM=addM(AM,1);SD='';att()">→</button><div style="flex:3;text-align:center"><b>شهر ${AM}</b><div class="note" style="font-size:11px;white-space:nowrap;line-height:1.4">${pLabel(AM)}</div></div><button class="chip" onclick="AM=addM(AM,-1);SD='';att()">←</button></div>
  ${view}
  <button class="btn sec noprint" onclick="go('sheet')">📄 كشف الحضور</button>
  <div class="sum"><div><b>${num(st.present)}</b>حضور</div><div><b>${num(st.abs)}</b>غياب</div><div><b>${num(st.late)}</b>تأخير</div><div><b>${num(st.leave)}</b>إجازة</div></div>
