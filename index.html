@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 28 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 29 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -125,7 +125,7 @@ const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
 const dow=s=>pd(s).getDay();
 const mins=t=>{if(!t)return null;const[h,m]=t.split(':');return +h*60+ +m};
-const hm=m=>Math.floor(m/60)+'س '+(m%60)+'د';
+const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const num=n=>(+n).toLocaleString('ar-EG');
 const otW=st=>{const w=Math.round((st.otReg||0)*(+S.otR||1)+(st.otOff||0)*(+S.otF||1)),mh=30*shiftH(),p=mh>0?w/60/mh*100:0;return{w,mh,p,t:hm(w)+' ('+num(Math.round(p*10)/10)+'٪)'}};
 function defaults(){return{name:'',dept:'',job:'',annual:21,carry:0,casual:6,items:[],att:[],salary:[],tasks:[],weekend:[5,6],workStart:'09:00',workEnd:'17:00',grace:15,graceE:15,lateMax:'',halfCut:'12:00',lateLv:'annual',baseSalary:0,allow:0,taxV:0,taxP:false,insV:0,insP:false,defStatus:'approved',autoCarry:false,carryCap:30,year:new Date().getFullYear(),hol:FIXHOL.map(([md,n])=>({md,n})),holX:[],holMv:[],theme:'dark',pStart:1,pEnd:0,otOn:false,otR:1.35,otF:2,shEmp:'',shDept:'',shPos:'',shCal:'',brkS:'',brkE:'',shLang:'en',otB:'basic',otH:0,otThr:0,absB:'unset',payFrom:0,payTo:0,payOff:1,theme:'dark',lastBackup:0,dismissed:{},lateMode:'rules',tierHalf:'09:30',tierFull:'12:15',tierOut:'12:00',tierOutFull:'',lateFrom:'grace',allowSep:false,lateB:'gross',unpB:'abs',insW:0,incV:0,incD:0}}
@@ -227,7 +227,7 @@ function dayInfo(d){const t=todayISO(),r=recOf(d);
  if(isHol(d))return{k:'hol',l:'إجازة رسمية 🎉',c:'c-hol'};
  const lv=leaveOn(d);if(lv&&!S.weekend.includes(dow(d)))return{k:'lv',l:TYPES[lv.type],c:'c-lv'};
  if(S.weekend.includes(dow(d)))return r&&r.in?{k:'wk',l:'حضور في الإجازة',c:'c-ok'}:{k:'off',l:'عطلة أسبوعية',c:'c-off'};
- if(r&&(r.in||r.out)){const lm=lateMin(r);if(!r.out&&d<t)return{k:'noout',l:'نسيت الانصراف',c:'c-late'};const ld=lateDed(d),lt=ld?(ld===1?' · خصم يوم':' · خصم نص يوم'):'';return lm>0||ld?{k:'late',l:(lm>0?'متأخر '+lm+'د':'حاضر')+lt,c:'c-late'}:{k:'ok',l:'حاضر',c:'c-ok'}}
+ if(r&&(r.in||r.out)){const lm=lateMin(r);if(!r.out&&d<t)return{k:'noout',l:'نسيت الانصراف',c:'c-late'};const ld=lateDed(d),lt=ld?(ld===1?' · خصم يوم':' · خصم نص يوم'):'';return lm>0||ld?{k:'late',l:(lm>0?'متأخر '+hm(lm):'حاضر')+lt,c:'c-late'}:{k:'ok',l:'حاضر',c:'c-ok'}}
  if(misWin(d))return{k:'ok',l:'مأمورية',c:'c-ok'};
  if(d>t)return{k:'fu',l:'قادم',c:'c-fu'};if(d===t)return{k:'td',l:'النهاردة',c:'c-td'};
  return{k:'abs',l:'غياب',c:'c-abs'}}
@@ -319,7 +319,7 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
 function todaySum(t,r,info){
  const lm=lateMin(r),os=r&&r.out?otSplit(t,r):{reg:0,off:0},w=Math.round(os.reg*(+S.otR||1)+os.off*(+S.otF||1)),
  T=tasksOn(t),dn=T.filter(x=>x.done).length,od=S.tasks.filter(x=>!x.done&&x.due&&x.due<t).length,
- hmS=m=>Math.floor(m/60)+'س'+(m%60?(m%60)+'د':''),
+ hmS=m=>hm(m),
  off=isOff(t)&&!(r&&r.in);
  const parts=off?[`<b>${info.l}</b>`]:[
   `حضور <b>${r&&r.in?r.in:'—'}</b>`,
@@ -436,7 +436,7 @@ function att(){const st=mStats(AM),t=todayISO();
  const AFv=S.calView||'all';const match=d=>{const i=dayInfo(d),r=effRec(d);if(AFv==='late')return i.k==='late';if(AFv==='abs')return i.k==='abs';if(AFv==='ok')return !!(r&&r.in);if(AFv==='work')return !isOff(d);return true};
  let cells=ORD.map(i=>`<div class="wh">${WD[i]}</div>`).join('')+'<div class="cd fill"></div>'.repeat(lead);
  DAYS.forEach(d=>{const i=dayInfo(d),c=CC[i.k]||['c-fu',''],r=effRec(d),ot=r?otMin(r):0,lm=r?lateMin(r):0,m=match(d);
-  cells+=`<button class="cd ${c[0]}${d===t?' today':''}${d===SD?' sel':''}${m?'':' dim'}" onclick="selDay('${d}')"><span class="dn">${num(+d.slice(8))}</span><small>${c[1]}${ot?'⏱':''}${compAlloc().src[d]?'🔁':''}${permOn(d).length?'📝':''}${tasksOn(d).some(x=>!x.done)?'☑️':''}</small>${r&&r.in?`<em>${r.in}</em>`:''}${r&&r.out?`<em>${r.out}</em>`:''}${lm?`<em class="lt">−${num(lm)}د</em>`:''}${ot?`<em class="ov">+${hm(ot)}</em>`:''}</button>`});
+  cells+=`<button class="cd ${c[0]}${d===t?' today':''}${d===SD?' sel':''}${m?'':' dim'}" onclick="selDay('${d}')"><span class="dn">${num(+d.slice(8))}</span><small>${c[1]}${ot?'⏱':''}${compAlloc().src[d]?'🔁':''}${permOn(d).length?'📝':''}${tasksOn(d).some(x=>!x.done)?'☑️':''}</small>${r&&r.in?`<em>${r.in}</em>`:''}${r&&r.out?`<em>${r.out}</em>`:''}${lm?`<em class="lt">−${hm(lm)}</em>`:''}${ot?`<em class="ov">+${hm(ot)}</em>`:''}</button>`});
  const view=`
   <div class="cal">${cells}</div>
   
@@ -500,7 +500,7 @@ const CC={ok:['c-ok','✓'],late:['c-late','⏰'],abs:['c-abs','✗'],lv:['c-lv'
 function calDay(d){const i=dayInfo(d),r=recOf(d),o=otSplit(d,r),lv=leaveOn(d),pm=permOn(d);
  modal(`<h1>${WD[dow(d)]} ${fmtD(d)}</h1><div style="margin-bottom:8px"><span class="ch ${i.c}">${i.l}</span></div>
  ${holName(d)?`<div class="note">🎉 ${esc(holName(d))}</div>`:''}
- ${r?`<div class="note">حضور ${r.in||'—'} · انصراف ${r.out||'—'}${r.auto?' · 🤖 تلقائي':''}${workedMin(r)?' · '+hm(workedMin(r)):''}${lateMin(r)?' · تأخير '+lateMin(r)+'د':''}</div>`:'<div class="note">مفيش تسجيل حضور</div>'}
+ ${r?`<div class="note">حضور ${r.in||'—'} · انصراف ${r.out||'—'}${r.auto?' · 🤖 تلقائي':''}${workedMin(r)?' · '+hm(workedMin(r)):''}${lateMin(r)?' · تأخير '+hm(lateMin(r)):''}</div>`:'<div class="note">مفيش تسجيل حضور</div>'}
  ${o.reg+o.off?`<div class="note">⏱ إضافي ${hm(o.reg+o.off)} (${o.off?'عطلة × '+num(S.otF):'يوم عمل × '+num(S.otR)})${S.otOn?' ≈ '+num(otAmt(o,hourly()))+' جنيه':''}</div>`:''}
  ${lv?`<div class="note">🏖 ${TYPES[lv.type]} (${ST[lv.status]})</div>`:''}
  ${compAlloc().src[d]?`<div class="note">🔁 ${hm(compAlloc().src[d].min)} من الإضافي اتبدلت ببدل راحة يوم ${compAlloc().src[d].to.map(fmtD).join('، ')}</div>`:''}${lv&&lv.type==='comp'?(compAlloc().day[d]?`<div class="note">بدل راحة مقابل إضافي يوم ${fmtD(compAlloc().day[d])}</div>`:`<div class="warn">مفيش إضافي يغطي بدل الراحة ده (محتاج ${hm(Math.round(shiftH()*60))} متتالية في يوم واحد)</div>`):''}
