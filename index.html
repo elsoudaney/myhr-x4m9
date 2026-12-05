@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 23 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 25 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -311,7 +311,7 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
  ${al}
  ${todaySum(t,r,info)}
  <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>${isCustom()?`<div class="note">فترة شهر العمل: ${pLabel(ym)}</div>`:''}
- <div class="sum"><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.present)}</b>حضور</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.abs)}</b>غياب</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.late)}</b>تأخير</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.leave)}</b>إجازة</div></div>
+ <div class="sum"><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.present)}</b>حضور</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.abs)}</b>غياب</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.late)}</b>تأخير</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.leave)}</b>إجازة</div></div>
  <div class="note">إضافي: ${hm(st.ot)} (${num(Math.round(otW(st).p*10)/10)}٪)</div>
  ${bkCard()}`}
 
@@ -391,7 +391,6 @@ const FS={lv:{q:'',st:'all',type:'',asc:false},pm:{q:'',st:'all',type:'',asc:fal
 let CK='lv',PM='';
 function actList(k){const F=FS[k],q=F.q.trim();return S.items.filter(i=>grp(i.type)===k&&(F.st==='all'||i.status===F.st)&&(!F.type||i.type===F.type)&&(!q||(i.note||'').includes(q)||TYPES[i.type].includes(q)||(i.from||'').includes(q))).sort((a,b)=>F.asc?(a.from||'').localeCompare(b.from||''):(b.from||'').localeCompare(a.from||''))}
 function filt(k,types){const F=FS[k];return `<div class="tabs">${[['all','الكل'],['pending','انتظار'],['approved','موافق'],['rejected','مرفوض']].map(([x,v])=>`<button class="${F.st===x?'on':''}" onclick="FS.${k}.st='${x}';${k==='lv'?'leaves':'perms'}()">${v}</button>`).join('')}</div>
- <div class="fl"><input id="q_${k}" placeholder="🔎 بحث" value="${esc(F.q)}" oninput="FS.${k}.q=this.value;drawList('${k}')"><select onchange="FS.${k}.type=this.value;drawList('${k}')"><option value="">كل الأنواع</option>${types.map(t=>`<option value="${t}" ${F.type===t?'selected':''}>${TYPES[t]}</option>`).join('')}</select><button class="chip" style="flex:.5" onclick="FS.${k}.asc=!FS.${k}.asc;${k==='lv'?'leaves':'perms'}()">${F.asc?'⬆️ الأقدم':'⬇️ الأحدث'}</button></div>
  <div id="lst_${k}"></div>`}
 function drawList(k){k=k||CK;const L=actList(k),el=$('#lst_'+k);if(!el)return;const days=L.filter(i=>grp(i.type)==='lv'&&i.status!=='rejected').reduce((a,i)=>a+(+i.days||0),0);
  el.innerHTML=`<div class="note">${num(L.length)} طلب${k==='lv'?' · إجمالي أيام الإجازات (من غير المرفوض): '+num(days):''}</div>`+(L.length?L.map(i=>`<div class="row"><div class="m" onclick="reqForm('${i.type}','${i.id}')"><small>📅 ${fmtD(i.from)}${i.to||(grp(i.type)==='lv'&&i.days>1)?' ← '+fmtD(itemEnd(i)):''} ${grp(i.type)==='lv'?'· '+i.days+' يوم':(i.t1?'· '+i.t1+(i.t2?' - '+i.t2:''):'')}</small><b>${TYPES[i.type]}</b>${i.note?`<small>${esc(i.note)}</small>`:''}${attList(i)}</div><button class="chip st-${i.status}" onclick="cycle('${i.id}')">${ST[i.status]}</button></div>`).join(''):`<div class="empty"><i>${k==='lv'?'🏖️':'📝'}</i><b style="color:var(--ac)">مفيش طلبات</b><br>دوس + عشان تضيف</div>`)}
@@ -404,7 +403,8 @@ function lvAlerts(){const b=bal(),A=[],pen=S.items.filter(i=>grp(i.type)==='lv'&
  return A}
 function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  let nh='';const t=todayISO();for(let i=0;i<=400;i++){const d=addD(t,i);if(isHol(d)){nh=`<div class="note">أقرب إجازة رسمية: ${esc(holName(d))} · ${fmtD(d)}${i?' (بعد '+num(i)+' يوم)':' (النهاردة)'}</div>`;break}}
- $('#app').innerHTML=header('الإجازات والمأموريات',`<button class="ib" onclick="reqForm('annual')">+</button>`)+`
+ $('#app').innerHTML=header('الإجازات والمأموريات')+`
+ <div class="fl"><button class="btn" onclick="reqForm('annual')">+ إجازة</button><button class="btn" onclick="reqForm('mission')">+ مأمورية / إذن</button></div>
  ${al.map(m=>`<div class="note">🔔 ${m}</div>`).join('')}
  <h2>الأرصدة</h2><div class="panel"><div class="bal">
  <div class="g"><small>الرصيد السنوي</small><strong>${num(b.annualAll)}</strong></div>
@@ -414,9 +414,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  <div class="g"><small>إجازات بدون مرتب</small><strong>${num(b.unpaid)}</strong></div></div></div>
 `+nh+`
  <h2>الإجازات</h2>${filt('lv',LVT)}
- <div class="fl"><button class="btn" onclick="reqForm('annual')">➕ إجازة جديدة</button></div>
  <h2>المأموريات والأذون</h2>${filt('pm',PMT)}
- <div class="fl"><button class="btn" onclick="reqForm('mission')">➕ مأمورية / إذن</button></div>
  <button class="btn sec" onclick="exportLv()">⬇️ تصدير الإجازات والمأموريات والأرصدة (Excel/CSV)</button>
 `;drawList('lv');drawList('pm')}
 function lvSave(){Object.assign(S,{annual:+$('#lv_a').value||0,carry:+$('#lv_c').value||0,casual:+$('#lv_k').value||0,autoCarry:$('#lv_ac').checked,carryCap:+$('#lv_cc').value||0});save();more();toast('تم حفظ إعدادات الإجازات')}
@@ -465,9 +463,9 @@ function salary(){const L=salAll().sort((a,b)=>b.month.localeCompare(a.month)),y
  const yt=YL.reduce((a,s)=>a+ +s.amount,0);
  $('#app').innerHTML=header('المرتب',`<button class="ib" onclick="salEdit()">+</button>`)+`
  ${last.length?`<div class="panel"><div class="bar">${last.map(s=>`<div onclick="salEdit('${s.id}')" style="${s.auto?'opacity:.8;':''}height:${Math.max(4,Math.round(salMain(s)/mx*100))}%"><b class="v">${num(salMain(s))}</b><small>${s.month.slice(5)}</small></div>`).join('')}</div><div style="height:14px"></div></div>`:''}
- <div class="panel" style="text-align:center"><div class="note">صافي المرتب المتوقع · شهر ${em}${isCustom()?' · '+pLabel(em):''}</div><div style="font-size:32px;font-weight:700;color:var(--ok)">${+S.baseSalary>0?salFmt(estNet,es.al+es.incP):'—'}</div>${+S.baseSalary>0?'':'<div class="warn">حدّد المرتب الأساسي من الإعدادات الأول.</div>'}<button class="btn sec" style="margin-top:6px" onclick="go('est')">🧮 التفصيل الكامل</button></div>
+ <div class="panel" style="text-align:center"><div class="note">صافي المرتب المتوقع · شهر ${em}</div><div style="font-size:32px;font-weight:700;color:var(--ok)">${+S.baseSalary>0?salFmt(estNet,es.al+es.incP):'—'}</div>${+S.baseSalary>0?'':'<div class="warn">حدّد المرتب الأساسي من الإعدادات الأول.</div>'}<button class="btn sec" style="margin-top:6px" onclick="go('est')">🧮 التفصيل الكامل</button></div>
  <h2>السجل</h2>
- ${L.length?L.map(s=>`<div class="row" onclick="salEdit('${s.id}')"><div class="m"><b>${s.month}${s.recv?' ✔':''}${s.auto?' <small>(تلقائي · تقدير)</small>':''}${s.warn?' ⚠️':''}</b><small>${s.gross!=null?`شامل ${num(s.gross)}${+s.ot?' (فيه إضافي '+num(s.ot)+')':''} − ضرائب ${num(s.tax||0)} − تأمينات ${num(s.ins||0)}${+s.abs?' − غياب '+num(s.abs)+(s.absB?' (على '+(s.absB==='gross'?'الشامل':s.absB==='ins'?'الأجر التأميني':s.absB==='unset'?'المُدخل كأساسي':'الأساسي')+')':''):''} · `:'صافي فقط (شهر قديم من غير تفصيل) · '}${isCustom()?pLabel(s.month)+' · ':''}${s.recv?'اتسلّم '+fmtD(s.recv)+' · ':''}${esc(s.note||'')}</small></div><div style="text-align:center">${salFmt(s.amount,s.al,1)}</div></div>`).join(''):`<div class="empty"><i>💵</i>المرتب بيتحسب لوحده من سجلات الحضور. حدّد المرتب الأساسي من الإعدادات وسجّل أيام الحضور وهيظهر هنا. (+ لو عايز تضيف شهر يدوي)</div>`}
+ ${L.length?L.map(s=>`<div class="row" onclick="salEdit('${s.id}')"><div class="m"><b>${s.month}${s.recv?' ✔':''}${s.auto?' <small>(تلقائي · تقدير)</small>':''}${s.warn?' ⚠️':''}</b><small>${s.gross!=null?`شامل ${num(s.gross)}${+s.ot?' (فيه إضافي '+num(s.ot)+')':''} − ضرائب ${num(s.tax||0)} − تأمينات ${num(s.ins||0)}${+s.abs?' − غياب '+num(s.abs)+(s.absB?' (على '+(s.absB==='gross'?'الشامل':s.absB==='ins'?'الأجر التأميني':s.absB==='unset'?'المُدخل كأساسي':'الأساسي')+')':''):''} · `:'صافي فقط (شهر قديم من غير تفصيل) · '}${s.recv?'اتسلّم '+fmtD(s.recv)+' · ':''}${esc(s.note||'')}</small></div><div style="text-align:center">${salFmt(s.amount,s.al,1)}</div></div>`).join(''):`<div class="empty"><i>💵</i>المرتب بيتحسب لوحده من سجلات الحضور. حدّد المرتب الأساسي من الإعدادات وسجّل أيام الحضور وهيظهر هنا. (+ لو عايز تضيف شهر يدوي)</div>`}
  ${L.length?`<button class="btn sec" onclick="csv('salary.csv',[['الشهر','الشامل','منه إضافي','الضرائب','التأمينات','خصم الغياب','أساس خصم الغياب','الصافي','تاريخ الاستلام','منها بدلات (منفصلة)','النوع','ملاحظة']].concat(L.map(s=>[s.month,s.gross!=null?s.gross:'',s.gross!=null?(s.ot||0):'',s.gross!=null?(s.tax||0):'',s.gross!=null?(s.ins||0):'',s.gross!=null?(s.abs||0):'',s.gross!=null&&s.abs?absLbl(s.absB||'unset'):'',s.amount,s.recv||'',s.al||'',s.auto?'تلقائي (تقدير)':s.recv?'محفوظ ومستلم':'محفوظ يدوي',s.note||''])))">⬇️ تصدير (Excel/CSV)</button>`:''}
  `}
 let SAB='';
