@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 11 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 12 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -555,14 +555,13 @@ function more(){const sn=JSON.parse(localStorage.getItem(SNAP)||'[]');
  <button class="btn" onclick="exportB()">⬇️ تصدير نسخة احتياطية</button>
  <label class="btn sec" style="text-align:center;color:#fff;font-size:17px;margin-top:10px">⬆️ استرجاع نسخة<input type="file" accept=".json,application/json" style="display:none" onchange="importB(this.files[0])"></label>
  ${sn.length?`<label>استرجاع من نسخة تلقائية</label><select id="sn" onchange="restoreSnap(this.value)"><option value="">اختار يوم…</option>${sn.map((x,i)=>`<option value="${i}">${fmtD(x.d)}</option>`).join('')}</select>`:''}
- <button class="btn sec" onclick="go('salary')">💵 المرتب</button>
  <button class="btn red" onclick="wipe()">مسح كل البيانات</button></div>`;moreRender(H)}
 let MG='';
 const MGR=[['me','👤','بياناتي والمظهر',['بياناتي']],['work','🕘','الدوام والتأخير والإضافي',['الدوام','التأخير الصباحي','الإضافي']],['pay','💰','المرتب والبدلات وخصم الغياب',['المرتب: الشامل والاستقطاعات','أساس حساب التكلفة','خصم الغياب']],['lvs','🏖️','إعدادات الإجازات',['إعدادات الإجازات','الإجازات الرسمية']],['cyc','📅','شهر العمل ونزول المرتب',['شهر العمل والمرتب']],['bk','💾','النسخ الاحتياطي والبيانات',['نسخة احتياطية']]];
 function moreRender(H){const th=H.match(/<label>المظهر<\/label><select id="p_th">.*?<\/select>/s);if(th)H=H.replace(th[0],'');
  const parts=H.split('<h2>').slice(1),by={};parts.forEach(p=>{const t=p.slice(0,p.indexOf('</h2>')),box=document.createElement('div');box.innerHTML='<h2>'+p;by[t]=box});
  const app=$('#app');app.innerHTML='';
- if(!MG){app.innerHTML=`<h1>الإعدادات</h1><div class="note">اختار البند عشان تفتح إعداداته.</div>`+MGR.map(g=>`<button class="btn sec" style="display:flex;gap:10px;align-items:center;text-align:right" onclick="MG='${g[0]}';more();scrollTo(0,0)"><span style="font-size:22px">${g[1]}</span><span style="flex:1">${g[2]}</span><span>‹</span></button>`).join('')+`<button class="btn sec" style="margin-top:14px" onclick="go('help')">❓ المساعدة والإرشادات</button><button class="btn sec" onclick="go('salary')">💵 صفحة المرتب</button>`;return}
+ if(!MG){app.innerHTML=`<h1>الإعدادات</h1><div class="note">اختار البند عشان تفتح إعداداته.</div>`+MGR.map(g=>`<button class="btn sec" style="display:flex;gap:10px;align-items:center;text-align:right" onclick="MG='${g[0]}';more();scrollTo(0,0)"><span style="font-size:22px">${g[1]}</span><span style="flex:1">${g[2]}</span><span>‹</span></button>`).join('')+`<button class="btn sec" style="margin-top:14px" onclick="go('help')">❓ المساعدة والإرشادات</button>`;return}
  const g=MGR.find(x=>x[0]===MG);app.insertAdjacentHTML('beforeend',`<div class="top"><button class="ib" style="display:inline-block" onclick="MG='';more();scrollTo(0,0)">→</button><h1>${g[1]} ${g[2]}</h1><span style="width:44px"></span></div>`);
  g[3].forEach(t=>{if(by[t])app.appendChild(by[t])});
  if(MG==='me'&&th){const d=document.createElement('div');d.className='panel';d.innerHTML=th[0];app.appendChild(d)}
