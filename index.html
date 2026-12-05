@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 27 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 28 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -630,8 +630,8 @@ function sheetHTML(ym){const L=SL[S.shLang==='ar'?'ar':'en'],R=shRows(ym),T=shTo
  const pdt=fmtD(todayISO())+'  '+h12+':'+p2(n.getMinutes())+':'+p2(n.getSeconds())+pmk;
  const rows=R.map(x=>`<tr class="${x.cls}"><td>${fmtD(x.d)}</td><td>${x.wd}</td><td>${x.r?.in||''}</td><td>${x.r?.out||''}</td><td>${x.r&&x.r.in&&x.r.out?hh(x.w):''}</td><td>${hz(x.late)}</td><td>${hz(x.early)}</td><td>${hz(x.ot)}</td><td${x.dd?' class="dd"':''}>${x.st}</td><td>${x.vac}</td></tr>`).join('');
  const [pa,pb]=periodOf(ym);return`<div id="shw" class="${S.shLang==='ar'?'ar':''}"><div class="ttl">${L.title}</div><div style="font-size:12px;margin:0 0 6px 4px;color:#1f4e79"><b>${S.shLang==='ar'?'من':'From'}</b> ${fmtD(pa)} &nbsp; <b>${S.shLang==='ar'?'إلى':'To'}</b> ${fmtD(pb)}</div>
- <div class="hd"><div class="kv"><b>${L.emp}</b><span>: ${esc(I.emp)}</span><b>${L.dept}</b><span>: ${esc(I.dept)}</span><b>${L.pos}</b><span>: ${esc(I.pos)}</span><b>${L.cal}</b><span>: ${esc(I.cal)}</span></div>
- <div class="kv" style="grid-template-columns:90px 1fr"><b>${L.st}</b><span>: &nbsp; ${S.workStart}</span><b>${L.bs}</b><span>: &nbsp; ${S.brkS||''}</span><b>${L.be}</b><span>: &nbsp; ${S.brkE||''}</span><b>${L.et}</b><span>: &nbsp; ${S.workEnd}</span></div></div>
+ <div class="hd"><div class="kv"><b>${L.emp}</b><span>: ${esc(I.emp)}</span><b>${L.dept}</b><span>: ${esc(I.dept)}</span><b>${L.pos}</b><span>: ${esc(I.pos)}</span></div>
+ <div class="kv" style="grid-template-columns:90px 1fr"><b>${L.st}</b><span>: &nbsp; ${S.workStart}</span><b>${L.et}</b><span>: &nbsp; ${S.workEnd}</span></div></div>
  <table><colgroup><col style="width:12%"><col style="width:11%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:12%"></colgroup>
  <tr>${['date','day','in','out','wh','late','early','ot','status','vac'].map(k=>`<th>${L[k]}</th>`).join('')}</tr>${rows}
  <tr class="tot"><td colspan="2" style="font-size:10.5px;color:#1f4e79">${L.abs} <b style="color:#1a8a3a">${T.abs}</b></td><td colspan="2" style="font-size:10px;letter-spacing:-.2px">${L.tot}</td><td>${hh(T.w)}</td><td style="color:#c00">${hh(T.late)}</td><td style="color:#c00">${hh(T.early)}</td><td style="color:#2e7d6b">${hh(T.ot)}</td><td colspan="2"></td></tr></table>
@@ -645,10 +645,7 @@ function sheet(){if(!SM)SM=RM||mKey(todayISO());
  <div class="note noprint" style="margin:4px 0 8px">${pLabel(SM)}</div>
  <div style="overflow:auto">${sheetHTML(SM)}</div>
  <button class="btn noprint" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
- <button class="btn sec noprint" onclick="exportSheet()">⬇️ تصدير الكشف (CSV)</button>
- <button class="btn sec noprint" onclick="exportSheetHtml()">⬇️ تصدير الكشف (ملف HTML)</button>
- <button class="btn sec noprint" onclick="shLang()">${S.shLang==='ar'?'English labels':'عناوين بالعربي'}</button>
- <button class="btn sec noprint" onclick="shEdit()">✏️ بيانات رأس الكشف</button>`;fitSheet()}
+ <button class="btn sec noprint" onclick="shLang()">${S.shLang==='ar'?'English labels':'عناوين بالعربي'}</button>`;fitSheet()}
 function shLang(){S.shLang=S.shLang==='ar'?'en':'ar';save();sheet()}
 function shEdit(){const I=shInfo();modal(`<h1>بيانات رأس الكشف</h1>
  <label>Employee (رقم الموظف - الاسم)</label><input id="e_emp" value="${esc(S.shEmp)}" placeholder="${esc(S.name)}">
