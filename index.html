@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 22 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 23 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -310,7 +310,9 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
  <div class="panel" id="qpanel" style="margin-top:10px;text-align:center;border:2px solid var(--ac)"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1;min-width:0"><div class="note" style="font-size:12px">${WD[dow(t)]} ${fmtD(t)}<br><span class="ch ${info.c}">${info.l}</span></div><div style="font-size:30px;margin:2px 0" id="clk">${nowT()}</div></div><div style="flex:1;min-width:0">${punch}</div></div></div>
  ${al}
  ${todaySum(t,r,info)}
- <div class="panel" style="padding:5px 3px;margin-top:12px;border-radius:12px;font-size:min(11px,2.5vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)"><b style="color:var(--ac)">الشهر ده</b> · حضور <b>${num(st.present)}</b> · غياب <b>${num(st.abs)}</b> · تأخير <b>${num(st.late)}</b> · إجازة <b>${num(st.leave)}</b> · إضافي <b>${hm(st.ot)}</b> (${num(Math.round(otW(st).p*10)/10)}٪)</div>
+ <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>${isCustom()?`<div class="note">فترة شهر العمل: ${pLabel(ym)}</div>`:''}
+ <div class="sum"><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.present)}</b>حضور</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.abs)}</b>غياب</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.late)}</b>تأخير</div><div style="display:flex;flex-direction:column;justify-content:center;min-height:110px;font-size:14px"><b style="font-size:30px">${num(st.leave)}</b>إجازة</div></div>
+ <div class="note">إضافي: ${hm(st.ot)} (${num(Math.round(otW(st).p*10)/10)}٪)</div>
  ${bkCard()}`}
 
 
