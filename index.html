@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 7 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 8 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -308,24 +308,17 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
 
 
 function todaySum(t,r,info){
- const lm=lateMin(r),os=r&&r.out?otSplit(t,r):{reg:0,off:0},ot=os.reg+os.off,w=Math.round(os.reg*(+S.otR||1)+os.off*(+S.otF||1)),hr=hourly();
- const now=mins(nowT()),run=r&&r.in&&!r.out?Math.max(0,now-mins(r.in)):0;
- const T=tasksOn(t),od=S.tasks.filter(x=>!x.done&&x.due&&x.due<t),P=permOn(t),B=bal();
- const c=(k,v,col)=>`<div style="background:var(--card2);border-radius:12px;padding:8px 6px;text-align:center"><div class="note" style="margin:0 0 2px">${k}</div><b style="${col?'color:'+col:''}">${v}</b></div>`;
- const off=isOff(t)&&!(r&&r.in);
- return `<h2>ملخص النهاردة</h2><div class="panel">
- ${off?`<div class="note" style="margin:0 0 8px">${info.l}</div>`:`<div class="note" style="margin:0 0 8px">الدوام ${S.workStart} ← ${S.workEnd}${r&&r.in?'':' · لسه ماسجلتش حضور'}</div>`}
- <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">
- ${c('حضور',r&&r.in?r.in:'—')}${c('انصراف',r&&r.out?r.out:(r&&r.in?'لسه':'—'))}
- ${c('تأخير',lm>0?num(lm)+' دقيقة':(r&&r.in?'مفيش ✔':'—'),lm>0?'var(--bad)':(r&&r.in?'var(--ok)':''))}
- ${c('إضافي',ot?hm(ot)+' (بعد المعامل '+hm(w)+')'+(S.otOn?'<br>≈ '+num(otAmt(os,hr))+' جنيه':''):'—')}
- ${c(r&&r.out?'ساعات اليوم':'شغال من',r&&r.out?hm(workedMin(r)):(r&&r.in?hm(run):'—'))}
- ${c('رصيد الإجازات',num(B.annualLeft)+' سنوي · '+num(B.casualLeft)+' عارضة')}
- </div>
- <div class="note" style="margin:10px 0 4px"><b>☑️ مهام النهاردة (${num(T.length)})</b>${od.length?` · <span style="color:var(--bad)">${num(od.length)} متأخرة</span>`:''}</div>
- ${T.length?T.slice(0,6).map(x=>`<div class="row" style="margin:4px 0"><input type="checkbox" style="width:22px;height:22px" ${x.done?'checked':''} onchange="taskTog('${x.id}')"><div class="m"><b style="${x.done?'text-decoration:line-through;color:var(--mu)':''}">${esc(x.t)}</b></div></div>`).join('')+(T.length>6?`<div class="note">+${num(T.length-6)} مهام تانية في التقويم</div>`:''):'<div class="note">مفيش مهام النهاردة</div>'}
- ${P.length?`<div class="note" style="margin:8px 0 2px"><b>📝 النهاردة:</b> ${P.map(i=>esc(TYPES[i.type]||i.type)).join('، ')}</div>`:''}
- </div>`}
+ const lm=lateMin(r),os=r&&r.out?otSplit(t,r):{reg:0,off:0},w=Math.round(os.reg*(+S.otR||1)+os.off*(+S.otF||1)),
+ T=tasksOn(t),dn=T.filter(x=>x.done).length,od=S.tasks.filter(x=>!x.done&&x.due&&x.due<t).length,
+ hmS=m=>Math.floor(m/60)+'س'+(m%60?(m%60)+'د':''),
+ off=isOff(t)&&!(r&&r.in);
+ const parts=off?[`<b>${info.l}</b>`]:[
+  `حضور <b>${r&&r.in?r.in:'—'}</b>`,
+  `انصراف <b>${r&&r.out?r.out:'—'}</b>`,
+  `تأخير <b style="${lm>0?'color:var(--bad)':''}">${lm>0?num(lm)+'د':'—'}</b>`,
+  `إضافي <b>${w?'+'+hmS(w):'—'}</b>`];
+ parts.push(`مهام <b>${num(dn)}/${num(T.length)}</b>${od?` <b style="color:var(--bad)">(${num(od)}!)</b>`:''}`);
+ return `<div class="panel" onclick="go('tasks')" style="padding:9px 4px;margin-top:10px;font-size:min(12px,2.6vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)">${parts.join(' <span style="opacity:.5">·</span> ')}</div>`}
 
 // ---------- v17: salary estimate, backup card, reminders
 function bkCard(){if(!(S.items.length||S.att.length))return'';const lb=S.lastBackup||0,d=lb?Math.floor((Date.now()-lb)/864e5):null,old=d===null||d>=(+S.bkDays||7);
