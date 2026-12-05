@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 19 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 20 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -289,7 +289,7 @@ function alerts(){const A=[],t=todayISO(),now=mins(nowT()),b=bal(),dm=S.dismisse
  const penL=S.items.filter(i=>grp(i.type)==='lv'&&i.status==='pending').length,penP=S.items.filter(i=>grp(i.type)==='pm'&&i.status==='pending').length;if(penL)A.push({id:'penL'+penL,m:`عندك ${penL} طلب إجازة قيد الانتظار`,b:'عرض',f:"FS.lv.st='pending';go('leaves')"});if(penP)A.push({id:'penP'+penP,m:`عندك ${penP} إذن/مأمورية قيد الانتظار`,b:'عرض',f:"FS.lv.st='pending';go('leaves')"});
  if(b.annualLeft<=3&&b.annualTotal>0)A.push({id:'lowA'+b.annualLeft,m:`رصيد الاعتيادية قرّب يخلص (${b.annualLeft} يوم)`});
  if(b.casualLeft<=1&&+S.casual>0)A.push({id:'lowC'+b.casualLeft,m:`رصيد العارضة المتبقي ${b.casualLeft}`});
- const od=S.tasks.filter(x=>!x.done&&x.due&&x.due<=t);if(od.length)A.push({id:'od'+t+od.length,m:`${od.length} مهمة متأخرة أو مستحقة النهاردة`,b:'عرض',f:"go('tasks')"});
+
  const ck=mKey(t);let sa=false;for(const k of [addM(ck,-1),ck]){const ps=payState(k,t);if(ps&&t>periodOf(k)[1]&&ps.k!=='got'&&ps.k!=='wait'){A.unshift({id:'pay'+k+ps.k,m:'💰 مرتب شهر '+k+': '+ps.txt,b:'وصل ✔',f:`salRecv('${k}')`});sa=true;break}}
  if(false&&!sa&&+S.baseSalary>0&&!payWindow(ck)&&t>=addD(periodOf(ck)[1],-4)&&!salRec(ck))A.push({id:'sal'+ck,m:'مرتب الشهر ده لسه ما اتسجلش',b:'احسبه',f:"salEdit('','auto')"});
  if((S.items.length||S.att.length)&&Date.now()-(S.lastBackup||0)>(+S.bkDays||7)*864e5)A.push({id:'bk'+t,m:'عدّى أكتر من أسبوع من آخر نسخة احتياطية 💾',b:'نسخ الآن',f:'exportB()'});
