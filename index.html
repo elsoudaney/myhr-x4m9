@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 17 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 18 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -312,7 +312,7 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
  ${todaySum(t,r,info)}
  <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>${isCustom()?`<div class="note">فترة شهر العمل: ${pLabel(ym)}</div>`:''}
  <div class="sum"><div><b>${num(st.present)}</b>حضور</div><div><b>${num(st.abs)}</b>غياب</div><div><b>${num(st.late)}</b>تأخير</div><div><b>${num(st.leave)}</b>إجازة</div></div>
- <div class="note">ساعات العمل: ${hm(st.worked)} · إضافي: ${hm(st.ot)} (بعد المعامل ${otW(st).t}) · إجمالي التأخير: ${hm(st.lateMin)}${S.otOn?' · مبلغ الإضافي المتوقع: '+num(salEst(ym).otPay):''}</div>
+ <div class="note">ساعات العمل: ${hm(st.worked)} · إضافي: ${hm(st.ot)} (${num(Math.round(otW(st).p*10)/10)}٪) · إجمالي التأخير: ${hm(st.lateMin)}${S.otOn?' · مبلغ الإضافي المتوقع: '+num(salEst(ym).otPay):''}</div>
  ${bkCard()}`}
 
 
@@ -328,7 +328,7 @@ function todaySum(t,r,info){
   `إضافي <b>${w?'+'+hmS(w):'—'}</b>`];
  const od2=S.tasks.filter(x=>!x.done&&x.due&&x.due<t),L=[...od2,...T],
  rows=L.map(x=>{const o=!x.done&&x.due<t;return `<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-top:1px solid rgba(128,128,128,.15)"><input type="checkbox" style="width:22px;height:22px;flex:none" ${x.done?'checked':''} onchange="taskTog('${x.id}')"><div style="flex:1;min-width:0;font-size:14px;${x.done?'text-decoration:line-through;color:var(--mu)':''}" onclick="taskAdd('${x.id}')">${esc(x.t)}${o?` <small style="color:var(--bad)">· متأخرة ${fmtD(x.due)}</small>`:''}</div></div>`}).join('');
- return `<div class="panel" style="padding:9px 4px;margin-top:10px;font-size:min(12px,2.6vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)">${parts.join(' <span style="opacity:.5">·</span> ')}</div>
+ return `<div class="panel" style="padding:4px 3px;margin-top:6px;border-radius:12px;font-size:min(11px,2.4vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)">${parts.join(' <span style="opacity:.5">·</span> ')}</div>
  <div class="panel" style="padding:8px 12px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">مهام النهاردة <span style="color:var(--mu);font-weight:400">${num(dn)}/${num(T.length)}</span>${od?` <span style="color:var(--bad);font-size:12px">(${num(od)} متأخرة)</span>`:''}</b><span onclick="go('tasks')" style="color:var(--ac);font-size:13px">كل المهام ‹</span></div>${rows||'<div class="note" style="padding:6px 0 2px">مفيش مهام النهاردة</div>'}</div>`}
 
 // ---------- v17: salary estimate, backup card, reminders
