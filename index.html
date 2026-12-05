@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 14 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 16 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -296,7 +296,7 @@ function fixOut(d){const r=recOf(d);if(r){r.out=S.workEnd;r.auto=1;save();toast(
 function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(ym,t)||payState(addM(ym,-1),t),r=recOf(t),info=dayInfo(t);
  const al=alerts().map(a=>`<div class="alert"><span>${a.m}</span>${a.b?`<button onclick="${a.f}">${a.b}</button>`:''}<button onclick="dismiss('${a.id}')">✕</button></div>`).join('');
  
- const punch=isOff(t)&&!(r&&r.in)?`<div class="note">${info.l}</div>`:(!r||!r.in?`<button class="btn" style="margin:0;font-size:13px;padding:10px 4px;line-height:1.4" onclick="punch('in',1)">👆 سجّل حضور</button>`:(!r.out?`<button class="btn" style="margin:0;background:#c9772a;font-size:13px;padding:10px 4px;line-height:1.4" onclick="punch('out',1)">👋 سجّل انصراف</button>`:`<div style="color:var(--ok)">تم تسجيل اليوم ✔ ${hm(workedMin(r))}</div>`));
+ const punch=isOff(t)&&!(r&&r.in)?`<div class="note">${info.l}</div>`:(!r||!r.in?`<button class="btn" style="margin:0;font-size:14px;padding:10px 4px;line-height:1.4;min-height:76px" onclick="punch('in',1)">👆 سجّل حضور</button>`:(!r.out?`<button class="btn" style="margin:0;background:#c9772a;font-size:14px;padding:10px 4px;line-height:1.4;min-height:76px" onclick="punch('out',1)">👋 سجّل انصراف</button>`:`<div style="color:var(--ok)">تم تسجيل اليوم ✔ ${hm(workedMin(r))}</div>`));
  $('#app').innerHTML=`<div class="hello"><div class="av">${esc((S.name||'؟')[0])}</div><div><b>أهلاً ${esc(S.name||'— أدخل اسمك من الإعدادات')}</b><span>${esc(S.dept)}</span><br><span>${esc(S.job)}</span></div></div>
  <div class="panel" id="qpanel" style="margin-top:10px;text-align:center;border:2px solid var(--ac)"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1;min-width:0"><div class="note" style="font-size:12px">${WD[dow(t)]} ${fmtD(t)}<br><span class="ch ${info.c}">${info.l}</span></div><div style="font-size:30px;margin:2px 0" id="clk">${nowT()}</div></div><div style="flex:1;min-width:0">${punch}</div></div></div>
  ${al}
@@ -331,7 +331,6 @@ function est(){const e=salEst(EM),st=e.st,hr=hourly(),ld=lateDaysP(EM),ud=unpaid
  const udAmt=Math.round(ud*unpRate()),ldAmt=lateAmt(monthDays(EM),rate),tot=e.gross-e.tax-e.ins-e.ded-udAmt-ldAmt,net=Math.max(0,tot),rc=salRec(EM);
  const R=(l,v,c)=>`<div class="row" style="padding:5px 8px;margin-bottom:3px;gap:6px;border-radius:9px;font-size:12.5px;line-height:1.3;background:transparent;border-bottom:1px solid rgba(128,128,128,.15)"><div class="m"><b style="font-weight:500">${l}</b></div><b style="color:${c||'var(--tx)'}">${v}</b></div>`;
  $('#app').innerHTML=header('تقدير المرتب الشهري')+`<div class="fl noprint"><input type="month" value="${EM}" onchange="EM=this.value||EM;est()"></div>
- <div class="note">شهر ${EM} · ${pLabel(EM)}</div>
  ${+S.baseSalary>0?'':'<div class="warn">حدّد المرتب الأساسي من الإعدادات الأول.</div>'}
 <div class="panel" style="padding:8px"><div style="text-align:center;margin-top:0"><div class="note">صافي المرتب المتوقع آخر الشهر</div><div style="font-size:26px;font-weight:700;color:var(--ok)">${salFmt(net,e.al+e.incP)}</div>
  ${rc?`<div class="note">المسجّل في سجل المرتب: <b>${num(rc.amount)}</b> · الفرق: <b style="color:${+rc.amount===net?'var(--ok)':'var(--warn)'}">${num(net-(+rc.amount))}</b></div>`:'<div class="note">لسه ما سجلتش مرتب الشهر ده للمقارنة (سجّله من صفحة المرتب).</div>'}</div></div>
