@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 3 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 4 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -417,7 +417,7 @@ function att(){const st=mStats(AM),t=todayISO();
  const AFv=S.calView||'all';const match=d=>{const i=dayInfo(d),r=effRec(d);if(AFv==='late')return i.k==='late';if(AFv==='abs')return i.k==='abs';if(AFv==='ok')return !!(r&&r.in);if(AFv==='work')return !isOff(d);return true};
  let cells=ORD.map(i=>`<div class="wh">${WD[i]}</div>`).join('')+'<div class="cd fill"></div>'.repeat(lead);
  DAYS.forEach(d=>{const i=dayInfo(d),c=CC[i.k]||['c-fu',''],r=effRec(d),ot=r?otMin(r):0,lm=r?lateMin(r):0,m=match(d);
-  cells+=`<button class="cd ${c[0]}${d===t?' today':''}${d===SD?' sel':''}${m?'':' dim'}" onclick="selDay('${d}')"><span class="dn">${num(+d.slice(8))}</span><small>${c[1]}${ot?'⏱':''}${permOn(d).length?'📝':''}${tasksOn(d).some(x=>!x.done)?'☑️':''}</small>${r&&r.in?`<em>${r.in}</em>`:''}${r&&r.out?`<em>${r.out}</em>`:''}${r&&workedMin(r)?`<em class="w">${hm(workedMin(r))}</em>`:''}${lm?`<em class="lt">−${num(lm)}د</em>`:''}${ot?`<em class="ov">+${hm(ot)}</em>`:''}</button>`});
+  cells+=`<button class="cd ${c[0]}${d===t?' today':''}${d===SD?' sel':''}${m?'':' dim'}" onclick="selDay('${d}')"><span class="dn">${num(+d.slice(8))}</span><small>${c[1]}${ot?'⏱':''}${permOn(d).length?'📝':''}${tasksOn(d).some(x=>!x.done)?'☑️':''}</small>${r&&r.in?`<em>${r.in}</em>`:''}${r&&r.out?`<em>${r.out}</em>`:''}${lm?`<em class="lt">−${num(lm)}د</em>`:''}${ot?`<em class="ov">+${hm(ot)}</em>`:''}</button>`});
  const view=`
   <div class="cal">${cells}</div>
   
