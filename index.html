@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 2 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 3 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
-<title>شؤوني الوظيفية</title>
+<title>myHR</title><meta name="apple-mobile-web-app-title" content="myHR"><meta name="application-name" content="myHR"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#232733;--card:#2c3140;--card2:#363c4e;--ac:#1ba3c6;--ok:#3ecf9a;--warn:#f0b34a;--bad:#ef6b6b;--tx:#fff;--mu:#a9b0c3}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -127,10 +127,10 @@ const dow=s=>pd(s).getDay();
 const mins=t=>{if(!t)return null;const[h,m]=t.split(':');return +h*60+ +m};
 const hm=m=>Math.floor(m/60)+'س '+(m%60)+'د';
 const num=n=>(+n).toLocaleString('ar-EG');
-function defaults(){return{name:'',dept:'',job:'',annual:21,carry:0,casual:6,items:[],att:[],salary:[],tasks:[],weekend:[5,6],workStart:'09:00',workEnd:'17:00',grace:15,graceE:15,lateMax:'',halfCut:'12:00',lateLv:'annual',baseSalary:0,allow:0,taxV:0,taxP:false,insV:0,insP:false,defStatus:'approved',autoCarry:false,carryCap:30,year:new Date().getFullYear(),hol:FIXHOL.map(([md,n])=>({md,n})),holX:[],holMv:[],theme:'dark',pStart:1,pEnd:0,otOn:false,otR:1.3,otF:2,shEmp:'',shDept:'',shPos:'',shCal:'',brkS:'',brkE:'',shLang:'en',otB:'basic',otH:0,otThr:0,absB:'unset',payFrom:0,payTo:0,payOff:1,theme:'dark',lastBackup:0,dismissed:{},lateMode:'rules',tierHalf:'09:30',tierFull:'12:15',tierOut:'12:00',tierOutFull:'',lateFrom:'grace',allowSep:false,lateB:'gross',unpB:'abs',insW:0,incV:0,incD:0}}
+function defaults(){return{name:'',dept:'',job:'',annual:21,carry:0,casual:6,items:[],att:[],salary:[],tasks:[],weekend:[5,6],workStart:'09:00',workEnd:'17:00',grace:15,graceE:15,lateMax:'',halfCut:'12:00',lateLv:'annual',baseSalary:0,allow:0,taxV:0,taxP:false,insV:0,insP:false,defStatus:'approved',autoCarry:false,carryCap:30,year:new Date().getFullYear(),hol:FIXHOL.map(([md,n])=>({md,n})),holX:[],holMv:[],theme:'dark',pStart:1,pEnd:0,otOn:false,otR:1.35,otF:2,shEmp:'',shDept:'',shPos:'',shCal:'',brkS:'',brkE:'',shLang:'en',otB:'basic',otH:0,otThr:0,absB:'unset',payFrom:0,payTo:0,payOff:1,theme:'dark',lastBackup:0,dismissed:{},lateMode:'rules',tierHalf:'09:30',tierFull:'12:15',tierOut:'12:00',tierOutFull:'',lateFrom:'grace',allowSep:false,lateB:'gross',unpB:'abs',insW:0,incV:0,incD:0}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  S=Object.assign(defaults(),o||{});
- if(o&&+S.otR===1.35)S.otR=1.3;
+ if(!o)S.otMig135=1;else if(!S.otMig135){if(+S.otR===1.3)S.otR=1.35;S.otMig135=1}
  ['items','att','salary','tasks','hol','holX','holMv'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  if(!S.dismissed||typeof S.dismissed!=='object')S.dismissed={};
  const cy=new Date().getFullYear();
@@ -323,7 +323,7 @@ function est(){const e=salEst(EM),st=e.st,hr=hourly(),ld=lateDaysP(EM),ud=unpaid
  ${+S.baseSalary>0?'':'<div class="warn">حدّد المرتب الأساسي من الإعدادات الأول.</div>'}
 <div class="panel"><div style="text-align:center;margin-top:0"><div class="note">صافي المرتب المتوقع آخر الشهر</div><div style="font-size:34px;font-weight:700;color:var(--ok)">${salFmt(net,e.al+e.incP)}</div>
  ${rc?`<div class="note">المسجّل في سجل المرتب: <b>${num(rc.amount)}</b> · الفرق: <b style="color:${+rc.amount===net?'var(--ok)':'var(--warn)'}">${num(net-(+rc.amount))}</b></div>`:'<div class="note">لسه ما سجلتش مرتب الشهر ده للمقارنة (سجّله من صفحة المرتب).</div>'}</div></div>
-<div class="panel">${R('الأساسي',num(e.b))}${R('البدلات',num(e.al))}${R('الإضافي أيام عمل ('+hm(st.otReg)+' × '+num(S.otR)+')',S.otOn?num(otAmt({reg:st.otReg,off:0},hr)):'مقفول')}${R('الإضافي عطلات ('+hm(st.otOff)+' × '+num(S.otF)+')',S.otOn?num(otAmt({reg:0,off:st.otOff},hr)):'مقفول')}${R('الشامل',num(e.gross),'var(--ok)')}<div style="height:8px"></div>${R('غياب ('+num(st.abs)+' يوم)','− '+num(e.ded0),'var(--bad)')}${e.incV>0?R('خصم حافز الانتظام ('+num(st.abs)+' يوم × '+num(+S.incD||0)+')','− '+num(e.incD),'var(--bad)'):''}${R('إجازة بدون مرتب ('+num(ud)+' يوم)','− '+num(udAmt),'var(--bad)')}${perMin()?R('تأخير ('+num(lateMinP(EM))+' دقيقة)','− '+num(ldAmt),'var(--bad)'):R('تأخير صباحي ('+num(ld)+' يوم)',S.lateMoney?'− '+num(ldAmt):'من الإجازات مش من الفلوس',S.lateMoney?'var(--bad)':'var(--mu)')}${R('ضرائب','− '+num(e.tax),'var(--bad)')}${R('تأمينات','− '+num(e.ins),'var(--bad)')}</div>
+<div class="panel">${R('الأساسي',num(e.b))}${R('البدلات',num(e.al))}${R('الإضافي أيام عمل ('+hm(st.otReg)+' × '+num(S.otR)+')',num(otAmt({reg:st.otReg,off:0},hr))+(S.otOn?'':' (مش داخل في الشامل)'))}${R('الإضافي عطلات ('+hm(st.otOff)+' × '+num(S.otF)+')',num(otAmt({reg:0,off:st.otOff},hr))+(S.otOn?'':' (مش داخل في الشامل)'))}${R('الشامل',num(e.gross),'var(--ok)')}<div style="height:8px"></div>${R('غياب ('+num(st.abs)+' يوم)','− '+num(e.ded0),'var(--bad)')}${e.incV>0?R('خصم حافز الانتظام ('+num(st.abs)+' يوم × '+num(+S.incD||0)+')','− '+num(e.incD),'var(--bad)'):''}${R('إجازة بدون مرتب ('+num(ud)+' يوم)','− '+num(udAmt),'var(--bad)')}${perMin()?R('تأخير ('+num(lateMinP(EM))+' دقيقة)','− '+num(ldAmt),'var(--bad)'):R('تأخير صباحي ('+num(ld)+' يوم)',S.lateMoney?'− '+num(ldAmt):'من الإجازات مش من الفلوس',S.lateMoney?'var(--bad)':'var(--mu)')}${R('ضرائب','− '+num(e.tax),'var(--bad)')}${R('تأمينات','− '+num(e.ins),'var(--bad)')}</div>
 
  ${perMin()?``:`<div class="panel"><label class="ck"><input type="checkbox" ${S.lateMoney?'checked':''} onchange="S.lateMoney=this.checked;save();est()"> احسب خصم التأخير الصباحي من المرتب كمان (بنفس معدل يوم الغياب)</label></div>`}
  
@@ -534,7 +534,7 @@ function more(){const sn=JSON.parse(localStorage.getItem(SNAP)||'[]');
  <button class="btn" onclick="setSave()">حفظ الإعدادات</button></div>
  <h2>الإضافي</h2><div class="panel"><p class="note">الإضافي = الساعات بعد نهاية الدوام في أيام العمل، وكل ساعات الحضور في العطلة الأسبوعية والإجازات الرسمية. سعر الساعة = الأساس ÷ ٣٠ ÷ ساعات الدوام.</p>
  <label class="ck"><input type="checkbox" id="p_oton" ${S.otOn?'checked':''}> احسب الإضافي بالفلوس وضيفه على الشامل</label>
- <label>معامل أيام العمل (مثلًا ١.٣)</label><input type="number" id="p_otr" step="0.05" inputmode="decimal" value="${S.otR}">
+ <label>معامل أيام العمل (مثلًا ١.٣٥)</label><input type="number" id="p_otr" step="0.05" inputmode="decimal" value="${S.otR}">
  <label>معامل العطلة الأسبوعية أو الإجازة الرسمية (مثلًا ٢)</label><input type="number" id="p_otf" step="0.05" inputmode="decimal" value="${S.otF}">
  <div class="note">أساس سعر الساعة: ${BL[S.otB]||BL.basic} (غيّره من "أساس حساب التكلفة" تحت).</div>
  <label>ساعات اليوم للقسمة (٠ = من مواعيد الدوام، دلوقتي ${num(Math.round(shiftH()*100)/100)})</label><input type="number" id="p_oth" step="0.5" inputmode="decimal" value="${S.otH||0}">
@@ -564,7 +564,7 @@ function more(){const sn=JSON.parse(localStorage.getItem(SNAP)||'[]');
  <button class="btn sec" onclick="go('salary')">💵 المرتب</button><button class="btn sec" onclick="go('rep')">📊 تقرير الشهر</button>
  <button class="btn red" onclick="wipe()">مسح كل البيانات</button></div>`;moreRender(H)}
 let MG='';
-const MGR=[['me','👤','بياناتي والمظهر',['بياناتي']],['work','🕘','الدوام والتأخير',['الدوام','التأخير الصباحي']],['pay','💰','المرتب والبدلات وخصم الغياب',['المرتب: الشامل والاستقطاعات','أساس حساب التكلفة','خصم الغياب']],['lvs','🏖️','إعدادات الإجازات',['إعدادات الإجازات','الإجازات الرسمية']],['cyc','📅','شهر العمل ونزول المرتب',['شهر العمل والمرتب']],['ot','⏱️','الإضافي',['الإضافي']],['bk','💾','النسخ الاحتياطي والبيانات',['نسخة احتياطية']]];
+const MGR=[['me','👤','بياناتي والمظهر',['بياناتي']],['work','🕘','الدوام والتأخير والإضافي',['الدوام','التأخير الصباحي','الإضافي']],['pay','💰','المرتب والبدلات وخصم الغياب',['المرتب: الشامل والاستقطاعات','أساس حساب التكلفة','خصم الغياب']],['lvs','🏖️','إعدادات الإجازات',['إعدادات الإجازات','الإجازات الرسمية']],['cyc','📅','شهر العمل ونزول المرتب',['شهر العمل والمرتب']],['bk','💾','النسخ الاحتياطي والبيانات',['نسخة احتياطية']]];
 function moreRender(H){const th=H.match(/<label>المظهر<\/label><select id="p_th">.*?<\/select>/s);if(th)H=H.replace(th[0],'');
  const parts=H.split('<h2>').slice(1),by={};parts.forEach(p=>{const t=p.slice(0,p.indexOf('</h2>')),box=document.createElement('div');box.innerHTML='<h2>'+p;by[t]=box});
  const app=$('#app');app.innerHTML='';
