@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 26 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 27 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -22,8 +22,8 @@ h2{color:var(--ac);font-size:17px;margin:20px 0 10px;font-weight:600}
 .tile i{font-style:normal;font-size:30px}
 .panel{background:var(--card);border-radius:18px;padding:14px}
 .bal{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.bal div{border-radius:10px;padding:6px 2px;text-align:center;background:var(--card2)}
-.bal small{color:var(--mu);display:block;font-size:10px;line-height:1.25;min-height:26px}.bal strong{font-size:18px}
+.bal div{border-radius:10px;padding:2px 2px;text-align:center;background:var(--card2)}
+.bal small{color:var(--mu);display:block;font-size:9px;line-height:1.15}.bal strong{font-size:13px;line-height:1.1;display:block}
 .bal .g{background:#2f5a49}.bal .b{background:#34506b}
 .row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:12px;margin-bottom:8px}
 .row .m{flex:1;min-width:0}.row .m b{display:block}.row .m small{color:var(--mu)}
@@ -405,7 +405,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  let nh='';const t=todayISO();for(let i=0;i<=400;i++){const d=addD(t,i);if(isHol(d)){nh=`<div class="note">أقرب إجازة رسمية: ${esc(holName(d))} · ${fmtD(d)}${i?' (بعد '+num(i)+' يوم)':' (النهاردة)'}</div>`;break}}
  $('#app').innerHTML=header('الإجازات والمأموريات')+`
  <div class="fl"><button class="btn" onclick="reqForm('annual')">+ إجازة</button><button class="btn" onclick="reqForm('mission')">+ مأمورية / إذن</button></div>
- <h2>الإجازات</h2>${filt('lv',LVT)}
+ <h2>الإجازات</h2>
  <div class="panel"><div class="bal">
  <div class="g"><small>الرصيد السنوي</small><strong>${num(b.annualAll)}</strong></div>
  <div class="g"><small>الإجازات السابقة</small><strong>${num(b.prev)}</strong></div>
@@ -413,6 +413,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  <div class="g"><small>الرصيد المتبقي</small><strong>${num(b.left)}</strong></div>
  <div class="g"><small>إجازات بدون مرتب</small><strong>${num(b.unpaid)}</strong></div></div></div>
 `+nh+`
+ ${filt('lv',LVT)}
  <h2>المأموريات والأذون</h2>${filt('pm',PMT)}
  <button class="btn sec" onclick="exportLv()">⬇️ تصدير الإجازات والمأموريات والأرصدة (Excel/CSV)</button>
 `;drawList('lv');drawList('pm')}
