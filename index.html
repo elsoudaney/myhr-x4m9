@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 13 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 14 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -317,8 +317,10 @@ function todaySum(t,r,info){
   `انصراف <b>${r&&r.out?r.out:'—'}</b>`,
   `تأخير <b style="${lm>0?'color:var(--bad)':''}">${lm>0?num(lm)+'د':'—'}</b>`,
   `إضافي <b>${w?'+'+hmS(w):'—'}</b>`];
- parts.push(`مهام <b>${num(dn)}/${num(T.length)}</b>${od?` <b style="color:var(--bad)">(${num(od)}!)</b>`:''}`);
- return `<div class="panel" onclick="go('tasks')" style="padding:9px 4px;margin-top:10px;font-size:min(12px,2.6vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)">${parts.join(' <span style="opacity:.5">·</span> ')}</div>`}
+ const od2=S.tasks.filter(x=>!x.done&&x.due&&x.due<t),L=[...od2,...T],
+ rows=L.map(x=>{const o=!x.done&&x.due<t;return `<div style="display:flex;align-items:center;gap:10px;padding:6px 2px;border-top:1px solid rgba(128,128,128,.15)"><input type="checkbox" style="width:22px;height:22px;flex:none" ${x.done?'checked':''} onchange="taskTog('${x.id}')"><div style="flex:1;min-width:0;font-size:14px;${x.done?'text-decoration:line-through;color:var(--mu)':''}" onclick="taskAdd('${x.id}')">${esc(x.t)}${o?` <small style="color:var(--bad)">· متأخرة ${fmtD(x.due)}</small>`:''}</div></div>`}).join('');
+ return `<div class="panel" style="padding:9px 4px;margin-top:10px;font-size:min(12px,2.6vw);text-align:center;white-space:nowrap;overflow:hidden;color:var(--mu)">${parts.join(' <span style="opacity:.5">·</span> ')}</div>
+ <div class="panel" style="padding:8px 12px;margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">مهام النهاردة <span style="color:var(--mu);font-weight:400">${num(dn)}/${num(T.length)}</span>${od?` <span style="color:var(--bad);font-size:12px">(${num(od)} متأخرة)</span>`:''}</b><span onclick="go('tasks')" style="color:var(--ac);font-size:13px">كل المهام ‹</span></div>${rows||'<div class="note" style="padding:6px 0 2px">مفيش مهام النهاردة</div>'}</div>`}
 
 // ---------- v17: salary estimate, backup card, reminders
 function bkCard(){if(!(S.items.length||S.att.length))return'';const lb=S.lastBackup||0,d=lb?Math.floor((Date.now()-lb)/864e5):null,old=d===null||d>=(+S.bkDays||7);
