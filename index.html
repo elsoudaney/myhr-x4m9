@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 29 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 30 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -281,8 +281,6 @@ function csv(name,rows){download(name,'\ufeff'+rows.map(r=>r.map(c=>'"'+String(c
 // ---------- alerts (automatic)
 function alerts(){const A=[],t=todayISO(),now=mins(nowT()),b=bal(),dm=S.dismissed;
  const r=recOf(t);
- if(!isOff(t)&&!leaveOn(t)&&(!r||!r.in)&&now>mins(S.workStart)+(+S.grace||0))A.push({id:'in'+t,m:'لسه ما سجلتش حضور النهاردة ⏰',b:'سجّل الآن',f:"punch('in',1)"});
- if(r&&r.in&&!r.out&&now>=mins(S.workEnd))A.push({id:'out'+t,m:'ميعاد الانصراف عدّى، سجّل انصرافك 👋',b:'سجّل',f:"punch('out',1)"});
  S.items.filter(i=>mxNeed(i,t,now)).sort((a,b)=>b.from.localeCompare(a.from)).slice(0,1).forEach(i=>A.unshift({id:'mx'+i.id,m:'🚗 مأمورية '+fmtD(i.from)+' خلصت '+i.t2+' قبل نهاية الدوام: كملت شغل؟ وقت خروجك إمتى؟',b:'حدّد',f:"mxQ('"+i.id+"')"}));
  const miss=S.att.filter(a=>a.in&&!a.out&&a.date<t).sort((a,b)=>b.date.localeCompare(a.date))[0];
  if(miss)A.push({id:'miss'+miss.date,m:`نسيت الانصراف يوم ${fmtD(miss.date)}`,b:'اعتبره '+S.workEnd,f:`fixOut('${miss.date}')`});
