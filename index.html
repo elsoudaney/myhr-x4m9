@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 30 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 31 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -128,6 +128,7 @@ const mins=t=>{if(!t)return null;const[h,m]=t.split(':');return +h*60+ +m};
 const hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
 const num=n=>(+n).toLocaleString('ar-EG');
 const otW=st=>{const w=Math.round((st.otReg||0)*(+S.otR||1)+(st.otOff||0)*(+S.otF||1)),mh=30*shiftH(),p=mh>0?w/60/mh*100:0;return{w,mh,p,t:hm(w)+' ('+num(Math.round(p*10)/10)+'٪)'}};
+function otLateLine(st){const o=otW(st),mh=o.mh,lp=mh>0?st.lateMin/60/mh*100:0;return`إضافي: ${o.t} · تأخير: ${hm(st.lateMin)} (${num(Math.round(lp*10)/10)}٪)`}
 function defaults(){return{name:'',dept:'',job:'',annual:21,carry:0,casual:6,items:[],att:[],salary:[],tasks:[],weekend:[5,6],workStart:'09:00',workEnd:'17:00',grace:15,graceE:15,lateMax:'',halfCut:'12:00',lateLv:'annual',baseSalary:0,allow:0,taxV:0,taxP:false,insV:0,insP:false,defStatus:'approved',autoCarry:false,carryCap:30,year:new Date().getFullYear(),hol:FIXHOL.map(([md,n])=>({md,n})),holX:[],holMv:[],theme:'dark',pStart:1,pEnd:0,otOn:false,otR:1.35,otF:2,shEmp:'',shDept:'',shPos:'',shCal:'',brkS:'',brkE:'',shLang:'en',otB:'basic',otH:0,otThr:0,absB:'unset',payFrom:0,payTo:0,payOff:1,theme:'dark',lastBackup:0,dismissed:{},lateMode:'rules',tierHalf:'09:30',tierFull:'12:15',tierOut:'12:00',tierOutFull:'',lateFrom:'grace',allowSep:false,lateB:'gross',unpB:'abs',insW:0,incV:0,incD:0}}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  S=Object.assign(defaults(),o||{});
@@ -310,7 +311,7 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
  ${todaySum(t,r,info)}
  <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>${isCustom()?`<div class="note">فترة شهر العمل: ${pLabel(ym)}</div>`:''}
  <div class="sum"><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.present)}</b>حضور</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.abs)}</b>غياب</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.late)}</b>تأخير</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.leave)}</b>إجازة</div></div>
- <div class="note">إضافي: ${hm(st.ot)} (${num(Math.round(otW(st).p*10)/10)}٪)</div>
+ <div class="note">${otLateLine(st)}</div>
  ${bkCard()}`}
 
 
