@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 36 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 37 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -312,7 +312,7 @@ function home(){const b=bal(),t=todayISO(),ym=mKey(t),st=mStats(ym),pw=payState(
  <div class="panel" id="qpanel" style="margin-top:10px;text-align:center;border:2px solid var(--ac)"><div style="display:flex;gap:10px;align-items:center"><div style="flex:1;min-width:0"><div class="note" style="font-size:12px">${WD[dow(t)]} ${fmtD(t)}<br><span class="ch ${info.c}">${info.l}</span></div><div style="font-size:30px;margin:2px 0" id="clk">${nowT()}</div></div><div style="flex:1;min-width:0">${punch}</div></div></div>
  ${al}
  ${todaySum(t,r,info)}
- <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>${isCustom()?`<div class="note">فترة شهر العمل: ${pLabel(ym)}</div>`:''}
+ <h2>الشهر ده${isCustom()?' · شهر '+ym:''}</h2>
  <div class="sum"><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.present)}</b>حضور</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.abs)}</b>غياب</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.late)}</b>تأخير</div><div style="display:flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:0 2px;font-size:11px"><b style="font-size:15px">${num(st.leave)}</b>إجازة</div></div>
  <div class="note">${otLateLine(st)}</div>
  ${bkCard()}`}
