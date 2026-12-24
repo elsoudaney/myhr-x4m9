@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 33 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 34 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -135,10 +135,10 @@ function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){
  if(!o)S.otMig135=1;else if(!S.otMig135){if(+S.otR===1.3)S.otR=1.35;S.otMig135=1}
  ['items','att','salary','tasks','hol','holX','holMv'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
  if(!S.dismissed||typeof S.dismissed!=='object')S.dismissed={};
- const cy=new Date().getFullYear();
- if(o&&S.year<cy){ if(S.autoCarry){const rem=(+S.annual+ +S.carry)-usedY('annual',S.year);S.carry=Math.min(Math.max(rem,0),+S.carryCap||0);S.carried=S.carry}
-  S.year=cy;save()}
- else if(!o||!S.year)S.year=cy;
+ const cy=new Date().getFullYear(),ly=lyStart(todayISO());
+ if(o&&S.lyStart&&S.lyStart<ly){ if(S.autoCarry){const pe=addD(ly,-1),pst=lyStart(pe),rem=(+S.annual+ +S.casual+ +S.carry)-usedR(['annual','casual'],pst,pe);S.carry=Math.min(Math.max(rem,0),+S.carryCap||0);S.carried=S.carry}
+  S.lyStart=ly;S.year=cy;save()}
+ else if(!o||!S.lyStart){S.lyStart=ly;S.year=cy;if(o)save()}
 }
 // ---------- attachments (IndexedDB, separate from the main data)
 let _db;function adb(){return _db||(_db=new Promise((ok,no)=>{try{const q=indexedDB.open('hr_files',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}}))}
@@ -187,8 +187,10 @@ function usedY(type,y){return S.items.filter(i=>i.type===type&&i.status!=='rejec
 const used=t=>usedY(t,new Date().getFullYear());
 function usedR(types,a,b){if(a>b)return 0;let n=S.items.filter(i=>types.includes(i.type)&&i.status!=='rejected'&&(i.from||'')>=a&&(i.from||'')<=b).reduce((x,i)=>x+(+i.days||0),0);
  if(dedOn()&&types.includes(S.lateLv)){let d=a,e=b,t=todayISO(),g=0;if(e>t)e=t;while(d<=e&&g++<400){n+=lateDed(d);d=addD(d,1)}}return n}
-function bal(){const y=new Date().getFullYear(),a=+S.annual+ +S.casual+ +S.carry,t=todayISO(),[ps,pe]=periodOf(mKey(t)),y0=y+'-01-01',y1=y+'-12-31',pv=usedR(['annual','casual'],y0,addD(ps<y0?y0:ps,-1)),cu=usedR(['annual','casual'],ps<y0?y0:ps,pe>y1?y1:pe),up=usedR(['unpaid'],ps,pe);
- const ua=used('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,rolled:a-pv,prev:pv,cur:cu,left:a-pv-cu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-used('casual')}}
+function lyStart(t){const ps=+S.pStart||1;if(ps<=1)return t.slice(0,4)+'-01-01';const y=+t.slice(0,4);let st=periodOf((y+1)+'-01')[0];if(t<st)st=periodOf(y+'-01')[0];return st}
+function lyUsed(t){const td=todayISO();return usedR([t],lyStart(td),td)}
+function bal(){const a=+S.annual+ +S.casual+ +S.carry,t=todayISO(),[ps,pe]=periodOf(mKey(t)),ly=lyStart(t),pv=usedR(['annual','casual'],ly,addD(ps,-1)),cu=usedR(['annual','casual'],ps,pe),up=usedR(['unpaid'],ps,pe);
+ const ua=lyUsed('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,rolled:a-pv,prev:pv,cur:cu,left:a-pv-cu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-lyUsed('casual')}}
 function earlyMin(r){if(!r||!r.in||!r.out)return 0;const m=mins(S.workEnd)-mins(r.out);return m>(+S.graceE||0)?m:0}
 function lateMin(r){if(!r||!r.in)return 0;const x=mins(r.in)-mins(S.workStart),g=+S.grace||0;if(x<=g)return 0;if(tierMode()&&S.tierHalf&&mins(r.in)>mins(S.tierHalf))return 0;return S.lateFrom==='start'?x:x-g}
 const minMode=()=>S.lateMode==='min',tierMode=()=>S.lateMode==='tier',perMin=()=>minMode()||tierMode(),dedOn=()=>!minMode()&&(tierMode()||!!S.lateMax);
@@ -567,7 +569,7 @@ function more(){const sn=JSON.parse(localStorage.getItem(SNAP)||'[]');
  <label>قيمة حافز الانتظام الشهرية (جنيه، حد أقصى للخصم فقط، ٠ = مفيش)</label><input type="number" id="p_iv2" inputmode="decimal" value="${S.incV||''}"><label>اللي بيتخصم من الحافز عن كل يوم غياب (جنيه)</label><input type="number" id="p_id2" inputmode="decimal" value="${S.incD||''}"><p class="note">الحافز مش بيتضاف على المرتب (هو أصلًا جوه مرتبك). بيدخل في الخصم بس: الخصم = ${num(+S.incD||0)} × عدد أيام الغياب، وأقصى خصم هو قيمة الحافز. الإجازات (حتى بدون مرتب) والتأخير مش بيخصموا منه. بيظهر في تقدير المرتب كسطر خصم لوحده.</p>
  <p class="note">لو كتبت الشامل في خانة الأساسي وسيبت البدلات فاضية، الاختيارين "الأساسي" و"الشامل" هيدّوا نفس الرقم. التقارير بتكتب الأساس المستخدم جنب الخصم.</p><button class="btn" onclick="setSave()">حفظ الإعدادات</button></div>
 <h2>إعدادات الإجازات</h2><div class="panel"><label>الرصيد السنوي (أيام)</label><input type="number" id="lv_a" value="${S.annual}" step="0.5"><label>رصيد مرحّل من السنة اللي فاتت</label><input type="number" id="lv_c" value="${S.carry}" step="0.5"><label>رصيد العارضة (أيام)</label><input type="number" id="lv_k" value="${S.casual}" step="0.5">
- <label class="ck"><input type="checkbox" id="lv_ac" ${S.autoCarry?'checked':''}> ترحيل الرصيد المتبقي تلقائيًا أول كل سنة</label>
+ <label class="ck"><input type="checkbox" id="lv_ac" ${S.autoCarry?'checked':''}> ترحيل الرصيد المتبقي تلقائيًا أول سنة الإجازات (${(+S.pStart||1)>1?'مع شهر العمل اللي يبدأ يوم '+num(+S.pStart):'أول يناير'})</label>
  <label>أقصى رصيد يتم ترحيله (أيام)</label><input type="number" id="lv_cc" value="${S.carryCap}" step="0.5">
  <button class="btn" onclick="lvSave()">حفظ أرصدة الإجازات</button></div>
  <h2>الإجازات الرسمية</h2><div class="panel">${nh}${hl.map(h=>`<div class="row" style="margin-bottom:6px"><div class="m">${esc(h.l)}</div><button class="x" onclick="holDel('${h.k}')">✕</button></div>`).join('')}
