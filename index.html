@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 34 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 35 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -42,7 +42,7 @@ input,select,textarea{width:100%;background:var(--bg);border:1px solid #6b7389;b
 .big{font-size:22px;padding:22px}
 .sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet>div{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px;max-height:92vh;overflow:auto}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.mnav{display:flex;align-items:center;gap:8px;margin:10px 0 8px}.mb{background:var(--card2);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:20px;line-height:1;flex:none}.mb:disabled{opacity:.3}.ml{flex:1;text-align:center;background:var(--card);border-radius:14px;padding:6px 8px}.ml b{display:block;font-size:15px}.ml small{color:var(--mu);font-size:12px;display:block}.tabs button{flex:1;padding:10px 4px;border-radius:12px;border:0;background:var(--card);color:var(--mu);font-size:14px}.tabs .on{background:var(--ac);color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.mnav{display:flex;align-items:center;gap:8px;margin:10px 0 8px}.mb{background:var(--card2);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:20px;line-height:1;flex:none}.mb:disabled{opacity:.3}.ml{flex:1;text-align:center;background:var(--card);border-radius:14px;padding:6px 8px;min-height:42px;display:flex;flex-direction:column;justify-content:center}.ml b{display:block;font-size:15px}.ml small{color:var(--mu);font-size:12px;display:block}.tabs button{flex:1;padding:10px 4px;border-radius:12px;border:0;background:var(--card);color:var(--mu);font-size:14px}.tabs .on{background:var(--ac);color:#fff}
 .x{color:var(--bad);background:0;border:0;font-size:20px}
 .note{color:var(--mu);font-size:13px;line-height:1.7}
 
@@ -424,7 +424,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  <div class="g"><small>إجازات حالية</small><strong>${num(b.cur)}</strong></div>
  <div class="g"><small>الرصيد المتبقي</small><strong>${num(b.left)}</strong></div>
  <div class="g"><small>إجازات بدون مرتب</small><strong>${num(b.unpaid)}</strong></div></div></div>
-`+`<div class="mnav"><button class="mb" onclick="vmStep(-1)" aria-label="الشهر السابق">‹</button><div class="ml" onclick="vmNow()"><b>${mName(vmGet())}</b><small>شهر العمل: ${pLabel(vmGet())}</small></div><button class="mb" onclick="vmStep(1)" ${vmGet()>=vmCur()?'disabled':''} aria-label="الشهر التالي">›</button></div>`
+`+`<div class="mnav"><button class="mb" onclick="vmStep(-1)" aria-label="الشهر السابق">‹</button><div class="ml" onclick="vmNow()"><b>${mName(vmGet())}</b></div><button class="mb" onclick="vmStep(1)" ${vmGet()>=vmCur()?'disabled':''} aria-label="الشهر التالي">›</button></div>`
 +nh+`
  ${filt('lv',LVT)}
  <h2>المأموريات والأذون</h2>${filt('pm',PMT)}
