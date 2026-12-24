@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 31 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 32 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -188,7 +188,7 @@ const used=t=>usedY(t,new Date().getFullYear());
 function usedR(types,a,b){if(a>b)return 0;let n=S.items.filter(i=>types.includes(i.type)&&i.status!=='rejected'&&(i.from||'')>=a&&(i.from||'')<=b).reduce((x,i)=>x+(+i.days||0),0);
  if(dedOn()&&types.includes(S.lateLv)){let d=a,e=b,t=todayISO(),g=0;if(e>t)e=t;while(d<=e&&g++<400){n+=lateDed(d);d=addD(d,1)}}return n}
 function bal(){const y=new Date().getFullYear(),a=+S.annual+ +S.casual+ +S.carry,t=todayISO(),[ps,pe]=periodOf(mKey(t)),y0=y+'-01-01',y1=y+'-12-31',pv=usedR(['annual','casual'],y0,addD(ps<y0?y0:ps,-1)),cu=usedR(['annual','casual'],ps<y0?y0:ps,pe>y1?y1:pe),up=usedR(['unpaid'],ps,pe);
- const ua=used('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,prev:pv,cur:cu,left:a-pv-cu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-used('casual')}}
+ const ua=used('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,rolled:a-pv,prev:pv,cur:cu,left:a-pv-cu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-used('casual')}}
 function earlyMin(r){if(!r||!r.in||!r.out)return 0;const m=mins(S.workEnd)-mins(r.out);return m>(+S.graceE||0)?m:0}
 function lateMin(r){if(!r||!r.in)return 0;const x=mins(r.in)-mins(S.workStart),g=+S.grace||0;if(x<=g)return 0;if(tierMode()&&S.tierHalf&&mins(r.in)>mins(S.tierHalf))return 0;return S.lateFrom==='start'?x:x-g}
 const minMode=()=>S.lateMode==='min',tierMode=()=>S.lateMode==='tier',perMin=()=>minMode()||tierMode(),dedOn=()=>!minMode()&&(tierMode()||!!S.lateMax);
@@ -391,8 +391,13 @@ let CK='lv',PM='';
 function actList(k){const F=FS[k],q=F.q.trim();return S.items.filter(i=>grp(i.type)===k&&(F.st==='all'||i.status===F.st)&&(!F.type||i.type===F.type)&&(!q||(i.note||'').includes(q)||TYPES[i.type].includes(q)||(i.from||'').includes(q))).sort((a,b)=>F.asc?(a.from||'').localeCompare(b.from||''):(b.from||'').localeCompare(a.from||''))}
 function filt(k,types){const F=FS[k];return `<div class="tabs">${[['all','الكل'],['pending','انتظار'],['approved','موافق'],['rejected','مرفوض']].map(([x,v])=>`<button class="${F.st===x?'on':''}" onclick="FS.${k}.st='${x}';${k==='lv'?'leaves':'perms'}()">${v}</button>`).join('')}</div>
  <div id="lst_${k}"></div>`}
-function drawList(k){k=k||CK;const L=actList(k),el=$('#lst_'+k);if(!el)return;const days=L.filter(i=>grp(i.type)==='lv'&&i.status!=='rejected').reduce((a,i)=>a+(+i.days||0),0);
- el.innerHTML=`<div class="note">${num(L.length)} طلب${k==='lv'?' · إجمالي أيام الإجازات (من غير المرفوض): '+num(days):''}</div>`+(L.length?L.map(i=>`<div class="row"><div class="m" onclick="reqForm('${i.type}','${i.id}')"><small>📅 ${fmtD(i.from)}${i.to||(grp(i.type)==='lv'&&i.days>1)?' ← '+fmtD(itemEnd(i)):''} ${grp(i.type)==='lv'?'· '+i.days+' يوم':(i.t1?'· '+i.t1+(i.t2?' - '+i.t2:''):'')}</small><b>${TYPES[i.type]}</b>${i.note?`<small>${esc(i.note)}</small>`:''}${attList(i)}</div><button class="chip st-${i.status}" onclick="cycle('${i.id}')">${ST[i.status]}</button></div>`).join(''):`<div class="empty"><i>${k==='lv'?'🏖️':'📝'}</i><b style="color:var(--ac)">مفيش طلبات</b><br>دوس + عشان تضيف</div>`)}
+function lateDedRows(){if(!dedOn())return[];const y=new Date().getFullYear(),t=todayISO(),out=[];let d=y+'-01-01',g=0;while(d<=t&&g++<400){const n=lateDed(d);if(n>0)out.push({date:d,days:n});d=addD(d,1)}return out}
+function drawList(k){k=k||CK;const L=actList(k),el=$('#lst_'+k);if(!el)return;const F=FS[k],days=L.filter(i=>grp(i.type)==='lv'&&i.status!=='rejected').reduce((a,i)=>a+(+i.days||0),0);
+ const dd=(k==='lv'&&(F.st==='all'||F.st==='approved')&&(!F.type||F.type===S.lateLv))?lateDedRows():[],dsum=dd.reduce((a,x)=>a+x.days,0);
+ const iR=i=>`<div class="row"><div class="m" onclick="reqForm('${i.type}','${i.id}')"><small>📅 ${fmtD(i.from)}${i.to||(grp(i.type)==='lv'&&i.days>1)?' ← '+fmtD(itemEnd(i)):''} ${grp(i.type)==='lv'?'· '+i.days+' يوم':(i.t1?'· '+i.t1+(i.t2?' - '+i.t2:''):'')}</small><b>${TYPES[i.type]}</b>${i.note?`<small>${esc(i.note)}</small>`:''}${attList(i)}</div><button class="chip st-${i.status}" onclick="cycle('${i.id}')">${ST[i.status]}</button></div>`;
+ const dR=x=>`<div class="row"><div class="m" onclick="attEdit('${x.date}')"><small>📅 ${fmtD(x.date)} · ${x.days===1?'يوم كامل':'نص يوم'}</small><b>خصم تأخير</b><small>بيتخصم من رصيد الإجازات</small></div><span class="chip">${num(x.days)} يوم</span></div>`;
+ const rows=[...L.map(i=>({d:i.from||'',h:iR(i)})),...dd.map(x=>({d:x.date,h:dR(x)}))].sort((a,b)=>F.asc?a.d.localeCompare(b.d):b.d.localeCompare(a.d));
+ el.innerHTML=`<div class="note">${num(L.length)} طلب${k==='lv'?' · إجمالي أيام الإجازات (من غير المرفوض): '+num(days)+(dsum?' · خصم تأخير: '+num(dsum)+' يوم':''):''}</div>`+(rows.length?rows.map(r=>r.h).join(''):`<div class="empty"><i>${k==='lv'?'🏖️':'📝'}</i><b style="color:var(--ac)">مفيش طلبات</b><br>دوس + عشان تضيف</div>`)}
 function lvAlerts(){const b=bal(),A=[],pen=S.items.filter(i=>grp(i.type)==='lv'&&i.status==='pending').length;
  if(pen)A.push(`عندك ${num(pen)} طلب إجازة قيد الانتظار`);
  if(b.annualLeft<=3&&b.annualTotal>0)A.push(`رصيد الاعتيادية قرّب يخلص (${num(b.annualLeft)} يوم)`);
@@ -406,7 +411,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  <div class="fl"><button class="btn" onclick="reqForm('annual')">+ إجازة</button><button class="btn" onclick="reqForm('mission')">+ مأمورية / إذن</button></div>
  <h2>الإجازات</h2>
  <div class="panel"><div class="bal">
- <div class="g"><small>الرصيد السنوي</small><strong>${num(b.annualAll)}</strong></div>
+ <div class="g"><small>الرصيد السنوي</small><strong>${num(b.rolled)}</strong></div>
  <div class="g"><small>الإجازات السابقة</small><strong>${num(b.prev)}</strong></div>
  <div class="g"><small>إجازات حالية</small><strong>${num(b.cur)}</strong></div>
  <div class="g"><small>الرصيد المتبقي</small><strong>${num(b.left)}</strong></div>
@@ -417,7 +422,7 @@ function leaves(){CK='lv';const b=bal(),al=lvAlerts();
  <button class="btn sec" onclick="exportLv()">⬇️ تصدير الإجازات والمأموريات والأرصدة (Excel/CSV)</button>
 `;drawList('lv');drawList('pm')}
 function lvSave(){Object.assign(S,{annual:+$('#lv_a').value||0,carry:+$('#lv_c').value||0,casual:+$('#lv_k').value||0,autoCarry:$('#lv_ac').checked,carryCap:+$('#lv_cc').value||0});save();more();toast('تم حفظ إعدادات الإجازات')}
-function exportLv(){const b=bal();csv('leaves-'+todayISO()+'.csv',[['النوع','من','إلى','أيام','الحالة','ملاحظة','مرفقات']].concat(actList('lv').concat(actList('pm')).map(i=>[TYPES[i.type],i.from,itemEnd(i),i.days||'',ST[i.status],i.note||'',(i.files||[]).length||'']),[[],['الرصيد السنوي',b.annualAll],['الإجازات السابقة',b.prev],['إجازات حالية',b.cur],['الرصيد المتبقي',b.left],['إجازات بدون مرتب',b.unpaid]]))}
+function exportLv(){const b=bal();csv('leaves-'+todayISO()+'.csv',[['النوع','من','إلى','أيام','الحالة','ملاحظة','مرفقات']].concat(actList('lv').concat(actList('pm')).map(i=>[TYPES[i.type],i.from,itemEnd(i),i.days||'',ST[i.status],i.note||'',(i.files||[]).length||'']),[[],['الرصيد السنوي',b.rolled],['الإجازات السابقة',b.prev],['إجازات حالية',b.cur],['الرصيد المتبقي',b.left],['إجازات بدون مرتب',b.unpaid]]))}
 function pmMin(i){return i.t1&&i.t2&&mins(i.t2)>mins(i.t1)?mins(i.t2)-mins(i.t1):0}
 function perms(){leaves()}
 function exportPm(){csv('permissions-missions-'+todayISO()+'.csv',[['النوع','التاريخ','من ساعة','إلى ساعة','المدة (دقيقة)','الحالة','ملاحظة','مرفقات']].concat(actList('pm').map(i=>[TYPES[i.type],i.from,i.t1||'',i.t2||'',pmMin(i)||'',ST[i.status],i.note||'',(i.files||[]).length||''])))}
