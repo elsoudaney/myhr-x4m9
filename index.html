@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 38 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 39 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -190,8 +190,8 @@ function usedR(types,a,b,split){if(a>b)return 0;let n=S.items.filter(i=>types.in
  if(dedOn()&&types.includes(S.lateLv)){let d=a,e=b,t=todayISO(),g=0;if(e>t)e=t;while(d<=e&&g++<400){n+=lateDed(d);d=addD(d,1)}}return n}
 function lyStart(t){const ps=+S.pStart||1;if(ps<=1)return t.slice(0,4)+'-01-01';const y=+t.slice(0,4);let st=periodOf((y+1)+'-01')[0];if(t<st)st=periodOf(y+'-01')[0];return st}
 function lyUsed(t){const td=todayISO();return usedR([t],lyStart(td),td)}
-function bal(){const a=+S.annual+ +S.casual+ +S.carry,t=todayISO(),[ps,pe]=periodOf(mKey(t)),ly=lyStart(t),pv=usedR(['annual','casual'],ly,addD(ps,-1),1),cu=usedR(['annual','casual'],ps,pe,1),up=usedR(['unpaid'],ps,pe,1),fu=usedR(['annual','casual'],ly,addD(ps,-1))+usedR(['annual','casual'],ps,pe);
- const ua=lyUsed('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,rolled:a-pv,prev:pv,cur:cu,left:a-fu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-lyUsed('casual')}}
+function bal(){const a=+S.annual+ +S.casual+ +S.carry,t=todayISO(),[ps,pe]=periodOf(mKey(t)),ly=lyStart(t),pv=usedR(['annual','casual'],ly,addD(ps,-1),1),cu=usedR(['annual','casual'],ps,pe,1),up=usedR(['unpaid'],ps,pe,1);
+ const ua=lyUsed('annual');return{annualTotal:+S.annual+ +S.carry,annualAll:a,rolled:a-pv,prev:pv,cur:cu,left:a-pv-cu,unpaid:up,annualLeft:+S.annual+ +S.carry-ua,casualLeft:+S.casual-lyUsed('casual')}}
 function earlyMin(r){if(!r||!r.in||!r.out)return 0;const m=mins(S.workEnd)-mins(r.out);return m>(+S.graceE||0)?m:0}
 function lateMin(r){if(!r||!r.in)return 0;const x=mins(r.in)-mins(S.workStart),g=+S.grace||0;if(x<=g)return 0;if(tierMode()&&S.tierHalf&&mins(r.in)>mins(S.tierHalf))return 0;return S.lateFrom==='start'?x:x-g}
 const minMode=()=>S.lateMode==='min',tierMode=()=>S.lateMode==='tier',perMin=()=>minMode()||tierMode(),dedOn=()=>!minMode()&&(tierMode()||!!S.lateMax);
