@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><!-- hosted build 40 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+<head><!-- hosted build 41 --><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#232733">
@@ -350,7 +350,7 @@ function est(){const e=salEst(EM),st=e.st,hr=hourly(),ld=lateDaysP(EM),ud=unpaid
 
  ${perMin()?``:`<div class="panel"><label class="ck"><input type="checkbox" ${S.lateMoney?'checked':''} onchange="S.lateMoney=this.checked;save();est()"> احسب خصم التأخير الصباحي من المرتب كمان (بنفس معدل يوم الغياب)</label></div>`}
  
-${recvOf(EM).length?`<div class="panel" style="padding:6px 4px;margin-top:8px"><div class="note" style="padding:0 4px">📥 الاستلام</div>${recvOf(EM).map(r=>`<div class="row" style="padding:5px 8px;margin-bottom:3px;gap:6px;border-radius:9px;font-size:12.5px;background:transparent;border-bottom:1px solid rgba(128,128,128,.15)"><div class="m"><b style="font-weight:500">${esc(RCVM[r.method]||'')} · ${esc(RCVK[r.kind]||'')}${r.date?' · '+fmtD(r.date):''}</b><small>${esc(recvItemsTxt(r))}</small></div><b>${num(recvTot(r))}</b></div>`).join('')}</div>`:''}
+${recvOf(EM).length?`<div class="panel" style="padding:6px 4px;margin-top:8px"><div class="note" style="padding:0 4px">📥 الاستلام</div>${recvGroups(EM).map(g=>`<div class="row" style="padding:5px 8px;margin-bottom:3px;gap:6px;border-radius:9px;font-size:12.5px;background:transparent;border-bottom:1px solid rgba(128,128,128,.15)"><div class="m"><b style="font-weight:500">${esc(RCVK[g.kind]||'بند')}${g.fix!=='na'?' · '+RCVC[g.fix]:''}</b><small>${num(g.recs.length)} تحويل · ${esc([...new Set(g.recs.map(r=>RCVM[r.method]||''))].filter(Boolean).join('، '))}</small></div><b>${num(g.tot)}</b></div>`).join('')}</div>`:''}
  <button class="btn sec noprint" onclick="window.print()">🖨️ طباعة</button>`}
 
 setInterval(()=>{const c=$('#clk');if(c)c.textContent=nowT()},20000);
@@ -482,7 +482,7 @@ function salary(){const L=salAll().sort((a,b)=>b.month.localeCompare(a.month)),y
  ${last.length?`<div class="panel"><div class="bar">${last.map(s=>`<div onclick="${recvSum(s.month)?`go('recv')`:`salEdit('${s.id}')`}" style="${s.auto?'opacity:.8;':''}height:${Math.max(4,Math.round(monthTotal(s.month,salMain(s))/mx*100))}%"><b class="v">${num(monthTotal(s.month,salMain(s)))}</b><small>${s.month.slice(5)}${recvSum(s.month)?' 📥':''}</small></div>`).join('')}</div><div style="height:14px"></div></div>`:''}
  <div class="panel" style="text-align:center"><div class="note">${rcT>0?'اللي استلمته فعلًا · شهر '+em:'صافي المرتب المتوقع · شهر '+em}</div><div style="font-size:32px;font-weight:700;color:var(--ok)">${(+S.baseSalary>0||rcT>0)?salFmt(monthTotal(em,estNet),rcT>0?0:es.al+es.incP):'—'}</div>${rcT>0?`<div class="note">التقدير المحسوب: <b>${num(estNet)}</b> · الفرق: <b style="color:${rcT>=estNet?'var(--ok)':'var(--warn)'}">${num(rcT-estNet)}</b></div>`:''}${+S.baseSalary>0?'':'<div class="warn">حدّد المرتب الأساسي من الإعدادات الأول.</div>'}<button class="btn sec" style="margin-top:6px" onclick="go('est')">🧮 التفصيل الكامل</button></div>
  <h2>السجل</h2>
- ${L.length?L.map(s=>`<div class="row" onclick="${(s.recvOnly||recvSum(s.month))?`go('recv')`:`salEdit('${s.id}')`}"><div class="m"><b>${s.month}${recvSum(s.month)?' 📥':(s.recv?' ✔':'')}${(!recvSum(s.month)&&s.auto)?' <small>(تلقائي · تقدير)</small>':''}${s.warn?' ⚠️':''}</b><small>${recvSum(s.month)?`استلام: ${esc(recvBrief(s.month)||'—')} · ${recvOf(s.month).map(r=>esc(recvItemsTxt(r))).filter(Boolean).join(' · ')}<br>المحسوب من الحضور: ${num(salMain(s))} · الفرق: ${num(recvSum(s.month)-salMain(s))}<br>`:''}${recvSum(s.month)?'':(s.gross!=null?`شامل ${num(s.gross)}${+s.ot?' (فيه إضافي '+num(s.ot)+')':''} − ضرائب ${num(s.tax||0)} − تأمينات ${num(s.ins||0)}${+s.abs?' − غياب '+num(s.abs)+(s.absB?' (على '+(s.absB==='gross'?'الشامل':s.absB==='ins'?'الأجر التأميني':s.absB==='unset'?'المُدخل كأساسي':'الأساسي')+')':''):''} · `:(s.recvOnly?'استلام مسجّل · ':'صافي فقط (شهر قديم من غير تفصيل) · '))}${s.recv?'اتسلّم '+fmtD(s.recv)+' · ':''}${esc((recvSum(s.month)&&/^تلقائي/.test(s.note||''))?'':(s.note||''))}</small></div><div style="text-align:center">${salFmt(monthTotal(s.month,+s.amount),recvSum(s.month)?0:s.al,1)}</div></div>`).join(''):`<div class="empty"><i>💵</i>المرتب بيتحسب لوحده من سجلات الحضور. حدّد المرتب الأساسي من الإعدادات وسجّل أيام الحضور وهيظهر هنا. (+ لو عايز تضيف شهر يدوي)</div>`}
+ ${L.length?L.map(s=>`<div class="row" onclick="${(s.recvOnly||recvSum(s.month))?`go('recv')`:`salEdit('${s.id}')`}"><div class="m"><b>${s.month}${recvSum(s.month)?' 📥':(s.recv?' ✔':'')}${(!recvSum(s.month)&&s.auto)?' <small>(تلقائي · تقدير)</small>':''}${s.warn?' ⚠️':''}</b><small>${recvSum(s.month)?`استلام: ${esc(recvSumTxt(s.month))} · ${esc(recvBrief(s.month))}<br>المحسوب من الحضور: ${num(salMain(s))} · الفرق: ${num(recvSum(s.month)-salMain(s))}<br>`:''}${recvSum(s.month)?'':(s.gross!=null?`شامل ${num(s.gross)}${+s.ot?' (فيه إضافي '+num(s.ot)+')':''} − ضرائب ${num(s.tax||0)} − تأمينات ${num(s.ins||0)}${+s.abs?' − غياب '+num(s.abs)+(s.absB?' (على '+(s.absB==='gross'?'الشامل':s.absB==='ins'?'الأجر التأميني':s.absB==='unset'?'المُدخل كأساسي':'الأساسي')+')':''):''} · `:(s.recvOnly?'استلام مسجّل · ':'صافي فقط (شهر قديم من غير تفصيل) · '))}${s.recv?'اتسلّم '+fmtD(s.recv)+' · ':''}${esc((recvSum(s.month)&&/^تلقائي/.test(s.note||''))?'':(s.note||''))}</small></div><div style="text-align:center">${salFmt(monthTotal(s.month,+s.amount),recvSum(s.month)?0:s.al,1)}</div></div>`).join(''):`<div class="empty"><i>💵</i>المرتب بيتحسب لوحده من سجلات الحضور. حدّد المرتب الأساسي من الإعدادات وسجّل أيام الحضور وهيظهر هنا. (+ لو عايز تضيف شهر يدوي)</div>`}
  ${L.length?`<button class="btn sec" onclick="csv('salary.csv',[['الشهر','الشامل','منه إضافي','الضرائب','التأمينات','خصم الغياب','أساس خصم الغياب','الصافي','تاريخ الاستلام','منها بدلات (منفصلة)','النوع','ملاحظة']].concat(L.map(s=>[s.month,s.gross!=null?s.gross:'',s.gross!=null?(s.ot||0):'',s.gross!=null?(s.tax||0):'',s.gross!=null?(s.ins||0):'',s.gross!=null?(s.abs||0):'',s.gross!=null&&s.abs?absLbl(s.absB||'unset'):'',s.amount,s.recv||'',s.al||'',s.auto?'تلقائي (تقدير)':s.recv?'محفوظ ومستلم':'محفوظ يدوي',s.note||''])))">⬇️ تصدير (Excel/CSV)</button>`:''}
  `}
 let SAB='';
@@ -501,60 +501,54 @@ function salReset(id){const r=S.salary.find(x=>x.id===id);if(!r)return;if(!confi
 function salDel(id){if(!confirm('تحذف؟'))return;const old=S.salary.slice();S.salary=S.salary.filter(x=>x.id!==id);save();closeM();salary();toast('تم الحذف',()=>{S.salary=old;save();salary()})}
 // ---------- receipts (الاستلام)
 const RCV_MODE=1; // 1 = الاستلام بديل عن المحسوب · 2 = الاستلام جنب المحسوب
-const RCVK={salary:'راتب',allow:'بدل',trans:'بدل انتقال',ot:'إضافي',bonus:'حافز/مكافأة',other:'بند تاني'};
+const RCVK={salary:'مرتب',bonus:'حافز',housing:'بدل سكن',transport:'بدل مواصلات',mission:'بدل مأمورية',other:'بند تاني'};
 const RCVM={cash:'كاش',instapay:'انستاباي',bank:'تحويل بنكي'};
+const RCVC={fixed:'ثابت',seasonal:'موسمي',na:'—'};
+const RCVDEF={housing:'fixed',transport:'fixed',mission:'seasonal'};
 const recvOf=ym=>S.recv.filter(r=>r.month===ym);
-const recvTot=r=>(r.items||[]).reduce((a,i)=>a+(+i.amt||0),0);
+const recvTot=r=>(r.amount!=null&&r.amount!=='')?(+r.amount||0):(r.items||[]).reduce((a,i)=>a+(+i.amt||0),0);
 const recvSum=ym=>recvOf(ym).reduce((a,r)=>a+recvTot(r),0);
+const recvFix=r=>r.fix||RCVDEF[r.kind]||'na';
+function recvKindLbl(r){return (RCVK[r.kind]||'بند')+(recvFix(r)!=='na'?' · '+RCVC[recvFix(r)]:'')}
+function recvMonths(){return [...new Set(S.recv.map(r=>r.month))].filter(Boolean).sort().reverse()}
+function recvGroups(ym){const m={},out=[];recvOf(ym).forEach(r=>{const k=r.kind+'|'+recvFix(r);if(!m[k]){m[k]={kind:r.kind,fix:recvFix(r),tot:0,recs:[]};out.push(m[k])}m[k].tot+=recvTot(r);m[k].recs.push(r)});return out}
 function recvBrief(ym){return [...new Set(recvOf(ym).map(r=>RCVM[r.method]||''))].filter(Boolean).join('، ')}
 function recvItemName(i){return i.k==='other'?((i.n||'').trim()||'بند'):(RCVK[i.k]||'بند')}
 function recvItemsTxt(r){return (r.items||[]).filter(i=>+i.amt).map(i=>recvItemName(i)+' '+num(i.amt)).join(' + ')}
+function recvSumTxt(ym){return recvGroups(ym).map(g=>(RCVK[g.kind]||'بند')+' '+num(g.tot)).join(' · ')}
 function monthTotal(ym,est){const rs=recvSum(ym);return rs?(RCV_MODE===2?est+rs:rs):est}
-function recv(){const L=S.recv.slice().sort((a,b)=>String(b.month||'').localeCompare(String(a.month||''))),tot=L.reduce((a,r)=>a+recvTot(r),0);
+let RGO={};
+function recvTog(k){RGO[k]=!RGO[k];recv()}
+function recv(){const MS=recvMonths(),tot=S.recv.reduce((a,r)=>a+recvTot(r),0);
  $('#app').innerHTML=`<div class="top noprint"><button class="ib" onclick="go('salary')">→</button><h1>الاستلام</h1><button class="ib" onclick="recvEdit()">+</button></div>
- <div class="panel" style="text-align:center"><div class="note">إجمالي اللي استلمته</div><div style="font-size:28px;font-weight:700;color:var(--ok)">${num(tot)}</div><div class="note">${num(L.length)} تحويل مسجّل</div></div>
+ <div class="panel" style="text-align:center"><div class="note">إجمالي اللي استلمته</div><div style="font-size:28px;font-weight:700;color:var(--ok)">${num(tot)}</div><div class="note">${num(S.recv.length)} تحويل مسجّل</div></div>
  <h2>التحويلات</h2>
- ${L.length?L.map(r=>`<div class="row" onclick="recvEdit('${r.id}')"><div class="m"><b>${esc(r.month||'—')} · ${esc(RCVK[r.kind]||'تحويل')}</b><small>${esc(recvItemsTxt(r)||'من غير بنود')} · ${esc(RCVM[r.method]||'')}${r.date?' · '+fmtD(r.date):''}${r.note?' · '+esc(r.note):''}</small></div><div style="text-align:center"><b>${num(recvTot(r))}</b></div></div>`).join(''):`<div class="empty"><i>📥</i>لسه مفيش تحويلات. دوس + وسجّل أول تحويل من الشغل.</div>`}
- ${L.length?`<button class="btn sec" onclick="recvCsv()">⬇️ تصدير (Excel/CSV)</button>`:''}`}
-let RV=[];
+ ${MS.length?MS.map(m=>{const G=recvGroups(m);return `<div class="panel" style="padding:8px"><div class="note" style="display:flex;justify-content:space-between;padding:0 2px"><b>${esc(m)}</b><b style="color:var(--ok)">${num(recvSum(m))}</b></div>${G.map(g=>{const key=m+'|'+g.kind+'|'+g.fix,op=!!RGO[key];
+  return `<div class="row" style="margin-bottom:4px" onclick="recvTog('${key}')"><div class="m"><b>${esc(RCVK[g.kind]||'بند')}${g.fix!=='na'?' · '+RCVC[g.fix]:''}</b><small>${num(g.recs.length)} تحويل · ${esc([...new Set(g.recs.map(r=>RCVM[r.method]||''))].filter(Boolean).join('، '))}${op?' ▲':' ▼'}</small></div><b>${num(g.tot)}</b></div>${op?g.recs.map(r=>`<div class="row" style="margin:0 0 3px 0;background:transparent;border:1px solid rgba(128,128,128,.25)" onclick="recvEdit('${r.id}')"><div class="m"><small>${r.date?fmtD(r.date)+' · ':''}${esc(RCVM[r.method]||'')}${r.note?' · '+esc(r.note):''}</small></div><b>${num(recvTot(r))}</b></div>`).join(''):''}`}).join('')}</div>`}).join(''):`<div class="empty"><i>📥</i>لسه مفيش تحويلات. دوس + وسجّل أول تحويل من الشغل.</div>`}
+ ${S.recv.length?`<button class="btn sec" onclick="recvCsv()">⬇️ تصدير (Excel/CSV)</button>`:''}`}
 function recvEdit(id){const r=id?S.recv.find(x=>x.id===id):null;
- RV=(r&&r.items&&r.items.length?r.items.map(i=>({k:i.k||'salary',n:i.n||'',amt:i.amt})):[{k:'salary',n:'',amt:''}]);
  modal(`<h1>تحويل من الشغل</h1>
- <label>نوع التحويل</label><select id="r_kind">${Object.entries(RCVK).map(([k,v])=>`<option value="${k}" ${(r?r.kind:'salary')===k?'selected':''}>${v}</option>`).join('')}</select>
- <label>الشهر المرتبط</label><input type="month" id="r_m" value="${r&&r.month?r.month:mKey(todayISO())}">
+ <label>نوع التحويل</label><select id="r_kind" onchange="recvFixAuto()">${Object.entries(RCVK).map(([k,v])=>`<option value="${k}" ${(r?r.kind:'salary')===k?'selected':''}>${v}</option>`).join('')}</select>
+ <label>المبلغ</label><input type="number" inputmode="decimal" id="r_amt" value="${r?(r.amount!=null&&r.amount!==''?r.amount:recvTot(r)):''}">
+ <label>البدل ثابت ولا موسمي؟</label><select id="r_fix">${Object.entries(RCVC).map(([k,v])=>`<option value="${k}" ${(r?recvFix(r):'na')===k?'selected':''}>${k==='na'?'مش بدل (مرتب أو حافز)':v}</option>`).join('')}</select>
+ <div class="note">الثابت زي السكن والمواصلات، والموسمي زي بدل مأمورية بإيجار سيارة أو مواصلات بعيدة.</div>
  <label>طريقة الاستلام</label><select id="r_meth">${Object.entries(RCVM).map(([k,v])=>`<option value="${k}" ${(r?r.method:'bank')===k?'selected':''}>${v}</option>`).join('')}</select>
  <label>تاريخ الاستلام</label><input type="date" id="r_d" value="${r&&r.date?r.date:todayISO()}">
- <label>البنود (راتب / بدل / بدل انتقال / أي بند)</label>
- <div id="r_rows"></div>
- <button class="btn sec" style="margin-top:2px" onclick="recvAdd()">+ بند</button>
- <div class="note" id="r_tot"></div>
- <label>ملاحظة</label><input id="r_n" value="${esc(r?r.note||'':'')}">
+ <label>الشهر المرتبط</label><input type="month" id="r_m" value="${r&&r.month?r.month:mKey(todayISO())}">
+ <label>ملاحظة (مثلًا إيجار سيارة لمأمورية)</label><input id="r_n" value="${esc(r?r.note||'':'')}">
  <button class="btn" onclick="recvSave('${id||''}')">حفظ</button>
  ${id?`<button class="btn red" onclick="recvDel('${id}')">حذف</button>`:''}
- <button class="btn sec" onclick="closeM()">إلغاء</button>`);
- recvRows()}
-function recvRows(){const el=$('#r_rows');if(!el)return;
- el.innerHTML=RV.map((it,i)=>`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
- <select onchange="recvSet(${i},'k',this.value)" style="flex:1">${Object.entries(RCVK).map(([k,v])=>`<option value="${k}" ${it.k===k?'selected':''}>${v}</option>`).join('')}</select>
- ${it.k==='other'?`<input placeholder="اسم البند" value="${esc(it.n||'')}" oninput="recvSet(${i},'n',this.value)" style="flex:1">`:''}
- <input type="number" inputmode="decimal" placeholder="المبلغ" value="${it.amt===''||it.amt==null?'':it.amt}" oninput="recvSet(${i},'amt',this.value)" style="width:110px">
- <button class="x" style="width:32px" onclick="recvRowDel(${i})">✕</button></div>`).join('');
- recvCalc()}
-function recvSet(i,f,v){if(!RV[i])return;RV[i][f]=v;if(f==='k')recvRows();else recvCalc()}
-function recvRowDel(i){RV.splice(i,1);if(!RV.length)RV.push({k:'salary',n:'',amt:''});recvRows()}
-function recvAdd(){RV.push({k:'allow',n:'',amt:''});recvRows()}
-function recvCalc(){const el=$('#r_tot');if(!el)return;const t=RV.reduce((a,i)=>a+(+i.amt||0),0);el.innerHTML='الإجمالي: <b>'+num(t)+'</b>'}
-function recvSave(id){const m=$('#r_m').value;
+ <button class="btn sec" onclick="closeM()">إلغاء</button>`)}
+function recvFixAuto(){const k=$('#r_kind').value,f=$('#r_fix');if(f)f.value=RCVDEF[k]||'na'}
+function recvSave(id){const m=$('#r_m').value,amt=+$('#r_amt').value;
  if(!m){alert('حدّد الشهر المرتبط');return}
- const items=RV.filter(i=>+i.amt>0).map(i=>({k:i.k||'other',n:(i.k==='other'?(i.n||'').trim():''),amt:+i.amt}));
- if(!items.length){alert('ضيف بند واحد بمبلغ على الأقل');return}
- const o={month:m,kind:$('#r_kind').value,method:$('#r_meth').value,date:$('#r_d').value||'',items,note:$('#r_n').value};
- if(id){const r=S.recv.find(x=>x.id===id);if(r)Object.assign(r,o)}else S.recv.push({id:uid(),...o});
+ if(!(amt>0)){alert('اكتب المبلغ');return}
+ const o={month:m,kind:$('#r_kind').value,fix:$('#r_fix').value,amount:amt,method:$('#r_meth').value,date:$('#r_d').value||'',note:$('#r_n').value};
+ if(id){const r=S.recv.find(x=>x.id===id);if(r){Object.assign(r,o);delete r.items}}else S.recv.push({id:uid(),...o});
  save();closeM();recv();toast('تم الحفظ')}
 function recvDel(id){if(!confirm('تحذف التحويل ده؟'))return;const old=S.recv.slice();S.recv=S.recv.filter(x=>x.id!==id);save();closeM();recv();toast('تم الحذف',()=>{S.recv=old;save();recv()})}
 function recvCsv(){const L=S.recv.slice().sort((a,b)=>String(b.month||'').localeCompare(String(a.month||'')));
- csv('receipts-'+todayISO()+'.csv',[['الشهر','نوع التحويل','طريقة الاستلام','تاريخ الاستلام','البند','المبلغ','إجمالي التحويل','ملاحظة']].concat(L.flatMap(r=>{const it=(r.items||[]);const rows=it.length?it.map(i=>[r.month,RCVK[r.kind]||'',RCVM[r.method]||'',r.date||'',recvItemName(i),+i.amt||0,recvTot(r),r.note||'']):[[r.month,RCVK[r.kind]||'',RCVM[r.method]||'',r.date||'','',0,recvTot(r),r.note||'']];return rows})))}
-
+ csv('receipts-'+todayISO()+'.csv',[['الشهر','نوع التحويل','ثابت/موسمي','طريقة الاستلام','تاريخ الاستلام','المبلغ','ملاحظة']].concat(L.map(r=>[r.month,RCVK[r.kind]||'',recvFix(r)==='na'?'':RCVC[recvFix(r)],RCVM[r.method]||'',r.date||'',recvTot(r),r.note||''])))}
 // ---------- tasks
 function tasks(){const t=todayISO();let L=S.tasks.filter(x=>TF==='all'||(TF==='open'?!x.done:x.done));
  L.sort((a,b)=>(a.done-b.done)||((a.due||'9')).localeCompare(b.due||'9'));
