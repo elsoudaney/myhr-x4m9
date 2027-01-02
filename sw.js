@@ -1,4 +1,4 @@
-const CACHE_NAME = 'myhr-shell-build-46';
+const CACHE_NAME = 'myhr-shell-build-48';
 const SHELL = [
   './',
   './index.html',
