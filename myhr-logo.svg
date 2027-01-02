@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="myHR">
+  <rect width="512" height="512" fill="#292d3e"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="120" dominant-baseline="middle">
+    <text x="70" y="246" fill="#ffffff">my</text>
+    <text x="280" y="246" fill="#59b6d2">HR</text>
+  </g>
+  <rect x="180" y="332" width="152" height="8" rx="4" fill="#59b6d2"/>
+</svg>
