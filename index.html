@@ -382,7 +382,7 @@ function reqForm(type,id,dt){const it=id?S.items.find(x=>x.id===id):null;type=it
  ${it?`<button class="btn sec" onclick="dupReq('${id}')">نسخ الطلب</button><button class="btn red" onclick="delReq('${id}')">حذف</button>`:''}
  `);FA={keep:[...(it?.files||[])],add:[],del:[]};faDraw();fGroup();if(!it)calcDays()}
 function reqType(){const g=$('#f_group').value;return g==='leave'?$('#f_leave_type').value:g==='permission'?$('#f_perm_type').value:'mission'}
-function fGroup(){const g=$('#f_group').value,l=$('#f_leave_type_w'),p=$('#f_perm_type_w');if(l)l.style.display=g==='leave'?'block':'none';if(p)p.style.display=g==='permission'?'block':'none';fT()}
+function fGroup(){const g=$('#f_group').value,l=$('#f_leave_type_w'),p=$('#f_perm_type_w');if(l)l.style.display=g==='leave'?'block':'none';if(p)p.style.display=g==='permission'?'block':'none';const h=$('#modal .sheet h1');if(h)h.textContent=(h.textContent.startsWith('تعديل')?'تعديل':'جديد')+' · '+(g==='leave'?'إجازة':g==='mission'?'مأمورية':'إذن');fT()}
 function fT(){const g=$('#f_group').value,t=reqType(),d=g==='leave';$('#f_days_w').style.display=d?'block':'none';$('#f_wx_w').style.display=t==='mission'?'block':'none';$('#f_time_w').style.display=d?'none':'block'}
 async function saveReq(id){const type=reqType(),d=DAYTYPES.includes(type);
  const o={type,from:$('#f_from').value,to:d?($('#f_to').value||''):'',days:d?+$('#f_days').value||1:0,t1:d?'':$('#f_t1').value,t2:d?'':$('#f_t2').value,wx:type==='mission'?$('#f_wx').value:'',status:$('#f_st').value,note:$('#f_note').value.trim()};
