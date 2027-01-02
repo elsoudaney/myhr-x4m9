@@ -465,7 +465,7 @@ function att(){const st=mStats(AM),t=todayISO();
   <div class="cal">${cells}</div>
   
   `;
- $('#app').innerHTML=header('التقويم',actionIcon('+','تعديل حضور يوم','attEdit()')+actionIcon('📍','النهاردة',"AM=mKey(todayISO());SD='';att()")+actionIcon('☑️','المهمات',"go('tasks')")+actionIcon('📄','كشف الحضور',"SM=AM;go('sheet')"))+`<div class="fl" style="align-items:center"><button class="chip" onclick="AM=addM(AM,1);SD='';att()">←</button><div style="flex:3;text-align:center"><b>شهر ${AM}</b><div class="note" style="font-size:11px;white-space:nowrap;line-height:1.4">${pLabel(AM)}</div></div><button class="chip" onclick="AM=addM(AM,-1);SD='';att()">→</button></div>
+ $('#app').innerHTML=header('التقويم',actionIcon('+','تعديل حضور يوم','attEdit()')+actionIcon('📍','النهاردة',"AM=mKey(todayISO());SD='';att()")+actionIcon('☑️','المهمات',"go('tasks')")+actionIcon('📄','كشف الحضور',"SM=AM;go('sheet')"))+`<div class="fl" style="align-items:center"><button class="chip" aria-label="الشهر السابق" title="الشهر السابق" onclick="AM=addM(AM,-1);SD='';att()">→</button><div style="flex:3;text-align:center"><b>شهر ${AM}</b><div class="note" style="font-size:11px;white-space:nowrap;line-height:1.4">${pLabel(AM)}</div></div><button class="chip" aria-label="الشهر التالي" title="الشهر التالي" onclick="AM=addM(AM,1);SD='';att()">←</button></div>
  ${view}
  
  <div class="sum"><div><b>${num(st.present)}</b>حضور</div><div><b>${num(st.abs)}</b>غياب</div><div><b>${num(st.late)}</b>تأخير</div><div><b>${num(st.leave)}</b>إجازة</div></div>
@@ -711,7 +711,7 @@ function fitSheet(){const e=$('#shw');if(!e)return;const sc=Math.min(1,(document
 window.addEventListener('resize',fitSheet);
 function sheet(){if(!SM)SM=RM||mKey(todayISO());
  $('#app').innerHTML=header('Attendance Sheet',actionIcon('🖨️','طباعة','window.print()')+actionIcon('🌐',S.shLang==='ar'?'عناوين بالإنجليزي':'عناوين بالعربي','shLang()'))+`
- <div class="fl noprint"><button class="chip" style="flex:0 0 48px" onclick="SM=addM(SM,-1);sheet()">›</button><input type="month" style="flex:1 1 auto;padding:10px 4px;font-size:15px" value="${SM}" onchange="SM=this.value||SM;sheet()"><button class="chip" style="flex:0 0 48px" onclick="SM=addM(SM,1);sheet()">‹</button></div>
+ <div class="fl noprint"><button class="chip" style="flex:0 0 48px" aria-label="الشهر السابق" title="الشهر السابق" onclick="SM=addM(SM,-1);sheet()">›</button><input type="month" style="flex:1 1 auto;padding:10px 4px;font-size:15px" value="${SM}" onchange="SM=this.value||SM;sheet()"><button class="chip" style="flex:0 0 48px" aria-label="الشهر التالي" title="الشهر التالي" onclick="SM=addM(SM,1);sheet()">‹</button></div>
  <div class="note noprint" style="margin:4px 0 8px">${pLabel(SM)}</div>
  <div style="overflow:auto">${sheetHTML(SM)}</div>
  `;fitSheet()}
